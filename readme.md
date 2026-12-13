@@ -1,3 +1,9 @@
+# TNYlab
+
+TNYlab is the active Beszel-based infrastructure monitoring project formerly called **OpenCommand**. Start with the [project roadmap](docs/roadmap.md) or the [historical Windows baseline](docs/opencommand-windows-baseline.md). The [legacy OpenCommand repository](https://github.com/MieleMadness/OpenCommand) retains the original issue and development history.
+
+TNYlab builds on Beszel. The upstream project overview below describes Beszel's capabilities; it is not a TNYlab release or compatibility claim.
+
 # Beszel
 
 Beszel is a lightweight server monitoring platform that includes Docker statistics, historical data, and alert functions.
