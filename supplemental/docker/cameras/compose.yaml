@@ -1,0 +1,39 @@
+name: tnylab-cameras
+
+services:
+  go2rtc:
+    image: alexxit/go2rtc:1.11.0-slim
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    # Initial allocation, not a measured four-camera memory requirement.
+    # Adjust only after checking docker stats during actual playback.
+    mem_limit: 256m
+    ports:
+      # This example serves a native TNYlab hub on this same computer.
+      # Do not change the host address to 0.0.0.0 for remote viewing.
+      - "127.0.0.1:1984:1984"
+    volumes:
+      - type: bind
+        source: ./go2rtc.yaml
+        target: /config/go2rtc.yaml
+        read_only: true
+        bind:
+          create_host_path: false
+    environment:
+      TZ: America/New_York
+      TNYLAB_GO2RTC_USERNAME: ${TNYLAB_GO2RTC_USERNAME:?Set a dedicated go2rtc API username in .env}
+      TNYLAB_GO2RTC_PASSWORD: ${TNYLAB_GO2RTC_PASSWORD:?Set a unique go2rtc API password in .env}
+      CAMERA_1_URL: ${CAMERA_1_URL:?Set the verified local RTSP URL for camera 1}
+      CAMERA_2_URL: ${CAMERA_2_URL:?Set the verified local RTSP URL for camera 2}
+      CAMERA_3_URL: ${CAMERA_3_URL:?Set the verified local RTSP URL for camera 3}
+      CAMERA_4_URL: ${CAMERA_4_URL:?Set the verified local RTSP URL for camera 4}
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"

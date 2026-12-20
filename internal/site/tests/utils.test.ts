@@ -1,9 +1,5 @@
-import { describe, expect, mock, test } from "bun:test"
-
-mock.module("@lingui/core/macro", () => ({
-	t: (strings: any) => (typeof strings === "string" ? strings : strings?.[0] ?? ""),
-	plural: (count: number, forms: any) => forms.other ?? "",
-}))
+import { describe, expect, test } from "bun:test"
+import "./helpers/lingui-mock"
 
 const { debounceByKey, formatMicroseconds } = await import("../src/lib/utils")
 

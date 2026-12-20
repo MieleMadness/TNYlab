@@ -2603,3 +2603,178 @@ msgstr "Yes"
 #: src/components/routes/settings/layout.tsx
 msgid "Your user settings have been updated."
 msgstr "Your user settings have been updated."
+
+#: src/components/routes/cameras.tsx
+msgid "Ask your administrator to enable camera viewing or share a camera with your account."
+msgstr "Ask your administrator to enable camera viewing or share a camera with your account."
+
+#: src/components/cameras/camera-grid.tsx
+msgid "Browser unsupported"
+msgstr "Browser unsupported"
+
+#: src/components/routes/cameras.tsx
+msgid "Camera setup guide"
+msgstr "Camera setup guide"
+
+#: src/components/cameras/camera-grid.tsx
+msgid "Camera source unavailable"
+msgstr "Camera source unavailable"
+
+#: src/components/routes/cameras.tsx
+msgid "Camera viewing is not enabled yet."
+msgstr "Camera viewing is not enabled yet."
+
+#: src/components/cameras/camera-widget.tsx
+#: src/components/command-palette.tsx
+#: src/components/navbar.tsx
+#: src/components/navbar.tsx
+#: src/components/routes/cameras.tsx
+#: src/components/routes/cameras.tsx
+msgid "Cameras"
+msgstr "Cameras"
+
+#: src/components/cameras/camera-grid.tsx
+msgid "Check the camera connection, its H.264 video setting, and the local streaming service. Press Retry after correcting the source."
+msgstr "Check the camera connection, its H.264 video setting, and the local streaming service. Press Retry after correcting the source."
+
+#: src/components/routes/cameras.tsx
+msgid "Connect a local streaming service and choose which cameras each account can view. Your existing DVR keeps recording as usual."
+msgstr "Connect a local streaming service and choose which cameras each account can view. Your existing DVR keeps recording as usual."
+
+#: src/components/cameras/camera-grid.tsx
+msgid "Connecting"
+msgstr "Connecting"
+
+#: src/components/cameras/camera-grid.tsx
+msgid "Full quality"
+msgstr "Full quality"
+
+#: src/components/cameras/camera-grid.tsx
+msgid "Fullscreen is not available in this browser."
+msgstr "Fullscreen is not available in this browser."
+
+#: src/components/cameras/camera-widget.tsx
+msgid "Hide"
+msgstr "Hide"
+
+#: src/components/cameras/camera-grid.tsx
+msgid "Live"
+msgstr "Live"
+
+#. placeholder {0}: camera.name
+#: src/components/cameras/camera-grid.tsx
+msgid "Live view: {0}"
+msgstr "Live view: {0}"
+
+#: src/components/cameras/camera-widget.tsx
+msgid "Live views when you need them."
+msgstr "Live views when you need them."
+
+#: src/components/cameras/camera-widget.tsx
+msgid "Loading camera controls…"
+msgstr "Loading camera controls…"
+
+#: src/components/routes/cameras.tsx
+msgid "Loading cameras…"
+msgstr "Loading cameras…"
+
+#: src/components/routes/cameras.tsx
+msgid "No cameras are available for this account."
+msgstr "No cameras are available for this account."
+
+#: src/components/cameras/camera-widget.tsx
+msgid "Open cameras"
+msgstr "Open cameras"
+
+#. placeholder {0}: camera.name
+#: src/components/cameras/camera-grid.tsx
+msgid "Pause {0}"
+msgstr "Pause {0}"
+
+#: src/components/cameras/camera-grid.tsx
+msgid "Pause all"
+msgstr "Pause all"
+
+#. placeholder {0}: camera.name
+#: src/components/cameras/camera-grid.tsx
+msgid "Play {0}"
+msgstr "Play {0}"
+
+#: src/components/cameras/camera-grid.tsx
+msgid "Play all"
+msgstr "Play all"
+
+#: src/components/cameras/camera-grid.tsx
+msgid "Playback unavailable"
+msgstr "Playback unavailable"
+
+#: src/components/cameras/camera-grid.tsx
+msgid "Press play to connect."
+msgstr "Press play to connect."
+
+#: src/components/cameras/camera-grid.tsx
+msgid "Press Retry, or check camera access with your administrator."
+msgstr "Press Retry, or check camera access with your administrator."
+
+#: src/components/cameras/camera-grid.tsx
+msgid "Preview"
+msgstr "Preview"
+
+#: src/components/cameras/camera-grid.tsx
+msgid "Reconnecting"
+msgstr "Reconnecting"
+
+#. placeholder {0}: camera.name
+#: src/components/cameras/camera-grid.tsx
+msgid "Retry {0}"
+msgstr "Retry {0}"
+
+#. placeholder {0}: camera.name
+#: src/components/cameras/camera-grid.tsx
+msgid "Save snapshot of {0}"
+msgstr "Save snapshot of {0}"
+
+#: src/components/cameras/camera-widget.tsx
+msgid "Show"
+msgstr "Show"
+
+#: src/components/cameras/camera-grid.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Suspended"
+msgstr "Suspended"
+
+#. placeholder {0}: camera.name
+#: src/components/cameras/camera-grid.tsx
+msgid "Switch {0} to full quality"
+msgstr "Switch {0} to full quality"
+
+#. placeholder {0}: camera.name
+#: src/components/cameras/camera-grid.tsx
+msgid "Switch {0} to preview quality"
+msgstr "Switch {0} to preview quality"
+
+#: src/components/routes/cameras.tsx
+msgid "The camera list could not be loaded. Check your connection and try Refresh."
+msgstr "The camera list could not be loaded. Check your connection and try Refresh."
+
+#: src/components/cameras/camera-grid.tsx
+#: src/components/cameras/camera-grid.tsx
+msgid "The snapshot could not be saved."
+msgstr "The snapshot could not be saved."
+
+#: src/components/cameras/camera-grid.tsx
+msgid "Use a browser with H.264 live-video support, such as a recent Chrome, Edge, Firefox, or Safari."
+msgstr "Use a browser with H.264 live-video support, such as a recent Chrome, Edge, Firefox, or Safari."
+
+#: src/components/cameras/camera-grid.tsx
+msgid "Video only. Hidden views disconnect automatically."
+msgstr "Video only. Hidden views disconnect automatically."
+
+#. placeholder {0}: camera.name
+#: src/components/cameras/camera-grid.tsx
+msgid "View {0} fullscreen"
+msgstr "View {0} fullscreen"
+
+#: src/components/routes/cameras.tsx
+msgid "Your local cameras, inside your dashboard. Press play to start a live view."
+msgstr "Your local cameras, inside your dashboard. Press play to start a live view."

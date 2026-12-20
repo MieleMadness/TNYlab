@@ -21,6 +21,8 @@ func TestIsAppRoute(t *testing.T) {
 		{"/Containers", "/", true},
 		{"/smart", "/", true},
 		{"/monitors", "/", true},
+		{"/cameras", "/", true},
+		{"/cameras/", "/", true},
 		{"/forgot-password", "/", true},
 		{"/request-otp", "/", true},
 		{"/system/abc123", "/", true},
@@ -38,11 +40,13 @@ func TestIsAppRoute(t *testing.T) {
 		{"/system/abc/def", "/", false},
 		{"/settings/general/extra", "/", false},
 		{"/containersx", "/", false},
+		{"/cameras/private-stream", "/", false},
 
 		// base path, prefix not stripped by proxy
 		{"/beszel", "/beszel/", true},
 		{"/beszel/", "/beszel/", true},
 		{"/beszel/containers", "/beszel/", true},
+		{"/beszel/cameras", "/beszel/", true},
 		{"/beszel/system/abc123", "/beszel/", true},
 		{"/beszel/.env", "/beszel/", false},
 		{"/beszelx", "/beszel/", false},

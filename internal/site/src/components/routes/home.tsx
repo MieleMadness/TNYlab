@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro"
 import { memo, Suspense, useEffect, useMemo } from "react"
 import SystemsTable from "@/components/systems-table/systems-table"
 import { FooterRepoLink } from "@/components/footer-repo-link"
+import { CameraWidget } from "@/components/cameras/camera-widget"
 
 export default memo(() => {
 	const { t } = useLingui()
@@ -16,6 +17,7 @@ export default memo(() => {
 				<Suspense>
 					<SystemsTable />
 				</Suspense>
+				<CameraWidget />
 				<FooterRepoLink />
 			</>
 		),

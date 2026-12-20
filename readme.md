@@ -4,6 +4,12 @@ TNYlab is the active Beszel-based infrastructure monitoring project formerly cal
 
 TNYlab builds on Beszel. The upstream project overview below describes Beszel's capabilities; it is not a TNYlab release or compatibility claim.
 
+## Optional camera dashboard
+
+TNYlab can display local H.264 camera streams through a private go2rtc companion. The Cameras page and an optional home-dashboard widget use the existing TNYlab login, stop streams when they are no longer visible, and keep camera credentials on the server. Home Assistant and recording software are not required. Camera access is admin-only unless explicitly shared with other user IDs.
+
+See the [camera setup guide](docs/cameras.md) for the Docker or native setup, configuration examples, codec requirements, and rollback instructions. The module is disabled until a camera configuration file is supplied.
+
 # Beszel
 
 Beszel is a lightweight server monitoring platform that includes Docker statistics, historical data, and alert functions.

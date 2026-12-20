@@ -22,6 +22,7 @@ import (
 	"github.com/henrygd/beszel"
 	"github.com/henrygd/beszel/internal/alerts"
 	"github.com/henrygd/beszel/internal/ghupdate"
+	"github.com/henrygd/beszel/internal/hub/cameras"
 	"github.com/henrygd/beszel/internal/hub/config"
 	"github.com/henrygd/beszel/internal/hub/mcp"
 	"github.com/henrygd/beszel/internal/hub/systems"
@@ -234,6 +235,10 @@ func (h *Hub) registerApiRoutes(se *core.ServeEvent) error {
 	}
 	// model context protocol (MCP) server for AI agents, enabled with MCP=true
 	if err := mcp.RegisterRoutes(h, se); err != nil {
+		return err
+	}
+	// Optional private camera dashboard; no source connects until a user plays it.
+	if err := cameras.RegisterRoutes(h, se); err != nil {
 		return err
 	}
 	return nil

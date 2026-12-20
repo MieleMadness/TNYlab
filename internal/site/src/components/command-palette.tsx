@@ -5,6 +5,7 @@ import { DialogDescription } from "@radix-ui/react-dialog"
 import {
 	AlertOctagonIcon,
 	BookIcon,
+	CameraIcon,
 	ContainerIcon,
 	DatabaseBackupIcon,
 	FingerprintIcon,
@@ -84,6 +85,21 @@ export default memo(function CommandPalette({ open, setOpen }: { open: boolean; 
 						</>
 					)}
 					<CommandGroup heading={t`Pages / Settings`}>
+						<CommandItem
+							keywords={["cameras", "video", "live", "dvr"]}
+							onSelect={() => {
+								navigate(getPagePath($router, "cameras"))
+								setOpen(false)
+							}}
+						>
+							<CameraIcon className="me-2 size-4" />
+							<span>
+								<Trans>Cameras</Trans>
+							</span>
+							<CommandShortcut>
+								<Trans>Page</Trans>
+							</CommandShortcut>
+						</CommandItem>
 						<CommandItem
 							keywords={["home"]}
 							onSelect={() => {

@@ -6,6 +6,7 @@ const routes = {
 	proxmox: "/proxmox",
 	smart: "/smart",
 	monitors: "/monitors",
+	cameras: "/cameras",
 	system: `/system/:id`,
 	settings: `/settings/:name?`,
 	forgot_password: `/forgot-password`,
