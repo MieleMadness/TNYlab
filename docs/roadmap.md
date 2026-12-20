@@ -18,6 +18,18 @@ TNYlab is the active Beszel-based monitoring project formerly called OpenCommand
 - [ ] Evaluate the embedded UI and a Windows desktop wrapper ([OpenCommand #17](https://github.com/MieleMadness/OpenCommand/issues/17))
 - [ ] Validate optional Windows temperatures and disk SMART ([OpenCommand #18](https://github.com/MieleMadness/OpenCommand/issues/18))
 
+## Camera dashboard
+
+The camera module is implemented in source. It is not yet deployed to the home dashboard, and the installed DVR's model, channel URLs, and H.264 profiles still need confirmation. See the [setup guide](cameras.md) and [prebuilt preview instructions](cameras-preview.md).
+
+- [x] Optional authenticated camera page and dashboard widget, with on-demand H.264 playback, pause, fullscreen, retries, and an optional main-quality profile.
+- [x] Server-side go2rtc credentials, single-use playback tickets, explicit per-camera viewer permissions, bounded connections, and cleanup when playback stops.
+- [x] Docker and native companion examples pinned to go2rtc 1.11.0, with private configuration and loopback-only publication for a native hub.
+- [x] Synthetic four-feed RTSP → go2rtc → TNYlab relay verification, including decoded video, authorization checks, main-profile playback, and consumer cleanup. This does not verify the actual DVR or browser playback.
+- [ ] Pass the real-browser synthetic playback check in [camera CI](../.github/workflows/cameras.yml).
+- [ ] Validate the Windows preview and Docker companion on the target computer, then confirm the actual DVR feeds and resource use.
+- [ ] Reconcile this feature with the installed hub's local TNYlab changes, back up the existing hub, deploy through its current startup mechanism, and accept playback and permissions on the devices used at home.
+
 ## Windows next steps
 
 1. Pin a TNYlab revision and validate a native Windows x64 build in an isolated checkout. Inspect that revision's Makefile, Go module and frontend scripts rather than assuming the older tool versions or build order still apply.

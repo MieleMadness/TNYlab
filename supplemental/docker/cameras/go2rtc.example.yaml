@@ -1,0 +1,30 @@
+# Copy to go2rtc.yaml in a private setup directory outside the repository.
+# Values are substituted by go2rtc from the container environment.
+# This is an MSE-only TNYlab companion, with no recording or transcoding.
+api:
+  listen: ":1984"
+  username: "${TNYLAB_GO2RTC_USERNAME}"
+  password: "${TNYLAB_GO2RTC_PASSWORD}"
+  local_auth: true
+  allow_paths:
+    - /api
+    - /api/ws
+
+# Disables the RTSP server; go2rtc can still pull the DVR's RTSP feeds.
+rtsp:
+  listen: ""
+
+# MSE sends video through TNYlab's authenticated WebSocket.
+# Empty listen removes the fixed WebRTC listener; the TNYlab proxy also
+# rejects WebRTC messages. No public STUN/ICE service is configured.
+webrtc:
+  listen: ""
+  ice_servers: []
+
+streams:
+  camera_1: "${CAMERA_1_URL}"
+  camera_2: "${CAMERA_2_URL}"
+  camera_3: "${CAMERA_3_URL}"
+  camera_4: "${CAMERA_4_URL}"
+
+# Do not add preload: streams connect when a viewer requests them.
