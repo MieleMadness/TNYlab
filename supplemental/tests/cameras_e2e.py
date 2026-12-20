@@ -221,11 +221,16 @@ def protocol_check(fixture: Fixture, token: str):
     return result
 
 
-def browser_check(auth, artifacts: Path):
+def browser_check(auth, artifacts: Path, checks: list[str]):
     from playwright.sync_api import TimeoutError as PlaywrightTimeout, expect, sync_playwright
 
-    checks = []
     browser_errors = []
+
+    def record(check: str):
+        checks.append(check)
+        (artifacts / "browser-checks.json").write_text(json.dumps(checks, indent=2), encoding="utf-8")
+        print(check if check.startswith("SKIP:") else "PASS: " + check, flush=True)
+
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=executable("CHROME_EXECUTABLE"), headless=True, chromium_sandbox=True)
         context = browser.new_context(
@@ -249,45 +254,53 @@ def browser_check(auth, artifacts: Path):
             for number in range(1, 5):
                 expect(page.get_by_role("button", name=f"Play Test camera {number}", exact=True)).to_be_visible()
             wait_count(None, 0)
-            checks.append("Four camera tiles start paused with no upstream consumers")
+            record("Four camera tiles start paused with no upstream consumers")
             page.get_by_role("button", name="Play all", exact=True).click()
             for number in range(1, 5):
                 decoded(number)
                 wait_count(f"camera_{number}", 1)
             page.screenshot(path=str(artifacts / "desktop-live.png"), full_page=True)
-            checks.append("Four actual H.264 feeds decode concurrently in Chrome")
+            record("Four actual H.264 feeds decode concurrently in Chrome")
             page.get_by_role("button", name="Pause all", exact=True).click()
             wait_count(None, 0)
             page.wait_for_function("() => [...document.querySelectorAll('article video')].every(v => !v.getAttribute('src'))")
-            checks.append("Pause all releases every upstream consumer and video source")
+            record("Pause all releases every upstream consumer and video source")
             page.get_by_role("button", name="Play Test camera 1", exact=True).click()
             decoded(1)
             page.get_by_role("button", name="Switch Test camera 1 to full quality", exact=True).click()
             wait_count("camera_1_main", 1)
             wait_count("camera_1", 0)
             decoded(1)
-            checks.append("Full quality switches to its configured alias and releases preview")
+            record("Full quality switches to its configured alias and releases preview")
             with page.expect_download() as download_event:
                 page.get_by_role("button", name="Save snapshot of Test camera 1", exact=True).click()
             snapshot = artifacts / "camera-snapshot.png"
             download_event.value.save_as(str(snapshot))
             raw = snapshot.read_bytes()
             assert raw[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", raw[16:24]) == (640, 360)
-            checks.append("Snapshot downloads a 640×360 PNG from the decoded video")
+            record("Snapshot downloads a 640×360 PNG from the decoded video")
             page.get_by_role("button", name="Pause all", exact=True).click()
             wait_count(None, 0)
-            page.set_viewport_size({"width": 390, "height": 844})
+            # A tall phone viewport can still contain part of tile 1 when tile 4
+            # is visible. Use a shorter viewport and prove the offscreen
+            # precondition instead of inferring it from scrolling the last tile.
+            page.set_viewport_size({"width": 390, "height": 700})
             page.evaluate("window.scrollTo(0, 0)")
             page.get_by_role("button", name="Play all", exact=True).click()
             decoded(1)
             wait_count("camera_4", 0)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), "Mobile layout overflows horizontally."
-            page.screenshot(path=str(artifacts / "mobile-live.png"), full_page=True)
+            assert page.get_by_role("heading", name="Test camera 1", exact=True).evaluate(
+                "heading => heading.scrollWidth <= heading.clientWidth"
+            ), "Mobile camera name is horizontally clipped."
+            page.screenshot(path=str(artifacts / "mobile-live.png"))
             page.locator("article").last.scroll_into_view_if_needed()
+            page.wait_for_function("() => document.querySelector('article').getBoundingClientRect().bottom <= 0")
             decoded(4)
             wait_count("camera_1_main", 0)
             wait_count("camera_4", 1)
-            checks.append("390px layout fits and scrolling disconnects offscreen cameras")
+            page.screenshot(path=str(artifacts / "mobile-scrolled.png"))
+            record("390px layout fits with an unclipped camera name; scrolling disconnects fully offscreen cameras")
             page.get_by_role("button", name="Pause all", exact=True).click()
             wait_count(None, 0)
             page.set_viewport_size({"width": 1280, "height": 1200})
@@ -300,10 +313,10 @@ def browser_check(auth, artifacts: Path):
             try:
                 page.wait_for_function("document.hidden", timeout=2000)
             except PlaywrightTimeout:
-                checks.append("SKIP: headless Chrome did not mark the background tab hidden; visibility unit tests remain the coverage")
+                record("SKIP: headless Chrome did not mark the background tab hidden; visibility unit tests remain the coverage")
             else:
                 wait_count(None, 0)
-                checks.append("Background tab visibility disconnects live streams")
+                record("Background tab visibility disconnects live streams")
             finally:
                 background.close()
                 page.bring_to_front()
@@ -311,13 +324,13 @@ def browser_check(auth, artifacts: Path):
             page.get_by_role("link", name="Home", exact=True).click()
             wait_count(None, 0)
             expect(page.get_by_role("link", name="Open cameras", exact=True)).to_be_visible()
-            checks.append("Navigating home stops playback; camera widget starts collapsed")
+            record("Navigating home stops playback; camera widget starts collapsed")
             page.get_by_role("button", name="Show", exact=True).click()
             page.get_by_role("button", name="Play Test camera 1", exact=True).click()
             decoded(1)
             page.get_by_role("button", name="Hide", exact=True).click()
             wait_count(None, 0)
-            checks.append("Home dashboard camera widget plays and disconnects when collapsed")
+            record("Home dashboard camera widget plays and disconnects when collapsed")
             page.get_by_role("link", name="Open cameras", exact=True).click()
             page.get_by_role("button", name="Play Test camera 1", exact=True).click()
             decoded(1)
@@ -326,12 +339,41 @@ def browser_check(auth, artifacts: Path):
             wait_count(None, 0)
             expect(page.get_by_role("button", name="Sign in", exact=True)).to_be_visible()
             assert page.evaluate("localStorage.getItem('pocketbase_auth') === null")
-            checks.append("Logging out clears authentication and releases active video")
+            record("Logging out clears authentication and releases active video")
             assert not browser_errors, f"Uncaught browser errors: {browser_errors}"
             return checks
-        except Exception:
+        except Exception as error:
+            diagnostic = {"error": str(error), "completed_checks": list(checks)}
             try:
-                page.screenshot(path=str(artifacts / "failure.png"), full_page=True)
+                diagnostic["geometry"] = page.evaluate("""() => ({
+                    viewport: {width: innerWidth, height: innerHeight, scrollX, scrollY,
+                        documentHidden: document.hidden, devicePixelRatio},
+                    document: {width: document.documentElement.scrollWidth,
+                        height: document.documentElement.scrollHeight},
+                    tiles: [...document.querySelectorAll('article')].map((article, index) => {
+                        const rect = article.getBoundingClientRect();
+                        const width = Math.max(0, Math.min(rect.right, innerWidth) - Math.max(rect.left, 0));
+                        const height = Math.max(0, Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0));
+                        const video = article.querySelector('video');
+                        return {index: index + 1, name: article.querySelector('h3')?.textContent,
+                            rect: {top: rect.top, right: rect.right, bottom: rect.bottom, left: rect.left,
+                                width: rect.width, height: rect.height},
+                            viewportIntersectionRatio: rect.width * rect.height ? width * height / (rect.width * rect.height) : 0,
+                            status: article.querySelector('output')?.textContent,
+                            video: video ? {width: video.videoWidth, height: video.videoHeight,
+                                readyState: video.readyState, paused: video.paused,
+                                hasSource: Boolean(video.getAttribute('src'))} : null};
+                    })
+                })""")
+            except Exception as diagnostic_error:
+                diagnostic["geometry_error"] = str(diagnostic_error)
+            try:
+                diagnostic["upstream_consumers"] = stream_counts()
+            except Exception as diagnostic_error:
+                diagnostic["consumers_error"] = str(diagnostic_error)
+            (artifacts / "failure-state.json").write_text(json.dumps(diagnostic, indent=2), encoding="utf-8")
+            try:
+                page.screenshot(path=str(artifacts / "failure.png"))
             except Exception:
                 pass
             raise
@@ -356,9 +398,7 @@ def main():
                 report["protocol"] = protocol_check(fixture, auth["token"])
                 print("PASS: authenticated catalog, four concurrent decodable H.264 streams, full quality, and cleanup.", flush=True)
                 if not args.protocol_only:
-                    report["browser"] = browser_check(auth, artifacts)
-                    for check in report["browser"]:
-                        print(check if check.startswith("SKIP:") else "PASS: " + check, flush=True)
+                    browser_check(auth, artifacts, report["browser"])
                 report["passed"] = True
             finally:
                 fixture.close()

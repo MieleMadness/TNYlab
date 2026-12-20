@@ -188,7 +188,7 @@ function CameraTile({ camera, command }: { camera: CameraInfo; command: Playback
 				</output>
 			</div>
 			<div className="flex flex-wrap items-center justify-between gap-3 p-3.5 fullscreen:bg-card">
-				<div className="min-w-0 flex-1">
+				<div className="w-full min-w-0 sm:w-auto sm:flex-1">
 					<h3 className="truncate text-sm font-semibold">{camera.name}</h3>
 					{camera.location && <p className="truncate text-xs text-muted-foreground">{camera.location}</p>}
 				</div>
