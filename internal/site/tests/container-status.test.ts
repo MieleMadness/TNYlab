@@ -1,12 +1,7 @@
-import { describe, expect, mock, test } from "bun:test"
+import { describe, expect, test } from "bun:test"
 import type { Row, SortingFn } from "@tanstack/react-table"
 import type { ContainerRecord } from "../src/types"
-
-mock.module("@lingui/core/macro", () => ({
-	t: (value: string | TemplateStringsArray | { message: string }) =>
-		typeof value === "string" ? value : "message" in value ? value.message : value[0],
-	plural: (_count: number, forms: { other: string }) => forms.other,
-}))
+import "./helpers/lingui-mock"
 
 const { containerChartCols, getStatusDotClass } = await import(
 	"../src/components/containers-table/containers-table-columns"
