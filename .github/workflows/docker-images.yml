@@ -7,6 +7,8 @@ on:
 
 jobs:
   build:
+    # Upstream only. Fork releases require a separate reviewed distribution pipeline.
+    if: github.repository == 'henrygd/beszel'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false

@@ -18,6 +18,8 @@ param (
     [switch]$PortProvided
 )
 
+Write-Warning "This script targets upstream Beszel. For TNYlab, see the source build in readme.md."
+
 if (-not $Elevated) {
     $TokenProvided = $PSBoundParameters.ContainsKey('Token')
     $UrlProvided = $PSBoundParameters.ContainsKey('Url')

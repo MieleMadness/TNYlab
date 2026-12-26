@@ -131,6 +131,9 @@ export const SystemDialog = ({ setOpen, system }: { setOpen: (open: boolean) => 
 					<DialogTitle className="mb-1 pb-1 max-w-100 truncate pr-8">
 						{system ? <Trans>Edit System</Trans> : <Trans>Add System</Trans>}
 					</DialogTitle>
+					<p className="text-sm text-muted-foreground">
+						These commands install the upstream Beszel agent. Review the script or image before using your token.
+					</p>
 					<TabsList className="grid w-full grid-cols-2">
 						<TabsTrigger value="docker">Docker</TabsTrigger>
 						<TabsTrigger value="binary">

@@ -1,3 +1,4 @@
+# Upstream Beszel images only. For the TNYlab hub, build from source as described in readme.md.
 # Default values for beszel-agent.
 # This is a YAML-formatted file.
 # Declare variables to be passed into your templates.

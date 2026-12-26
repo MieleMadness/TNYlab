@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# Inherited upstream example. Never use this to upgrade a TNYlab installation.
+echo "This script installs upstream Beszel. For TNYlab, see the source build in readme.md." >&2
+
 # Installs the beszel-agent formula from homebrew-core and runs it with
 # `brew services`, reading configuration from Homebrew's per-service env file:
 # $HOMEBREW_USER_CONFIG_HOME/services/beszel-agent.env (default ~/.homebrew).

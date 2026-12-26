@@ -1,3 +1,5 @@
+> This inherited chart deploys upstream Beszel. For TNYlab use the [source build](../../../readme.md).
+
 # Beszel Hub Helm Chart
 
 A Kubernetes Helm chart for deploying [Beszel Hub](https://www.beszel.dev/) - a monitoring and alerting solution for systems, containers, and services.

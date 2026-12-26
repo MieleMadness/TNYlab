@@ -29,7 +29,12 @@ func (h *Hub) startServer(se *core.ServeEvent) error {
 		// serve static assets if path is in staticPaths
 		for i := range staticPaths {
 			if strings.Contains(e.Request.URL.Path, staticPaths[i]) {
-				e.Response.Header().Set("Cache-Control", "public, max-age=2592000")
+				cacheControl := "public, max-age=2592000"
+				if strings.HasSuffix(e.Request.URL.Path, "/static/notices.txt") {
+					// The notice URL is stable across upgrades, unlike hashed assets.
+					cacheControl = "no-cache"
+				}
+				e.Response.Header().Set("Cache-Control", cacheControl)
 				return serveStatic(e)
 			}
 		}

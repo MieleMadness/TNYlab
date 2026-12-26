@@ -4,7 +4,7 @@ A short description of the pull request changes should go here and the sections 
 
 ## 📖 Documentation
 
-Add a link to the PR for [documentation](https://github.com/henrygd/beszel-docs) changes.
+Link any changes to the [TNYlab documentation](https://github.com/MieleMadness/TNYlab/tree/main/docs).
 
 ## 🪵 Changelog
 

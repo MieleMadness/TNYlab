@@ -1,7 +1,7 @@
 import { i18n } from "@lingui/core"
 import { memo } from "react"
 import { copyToClipboard, getHubURL } from "@/lib/utils"
-import { DropdownMenuContent, DropdownMenuItem } from "./ui/dropdown-menu"
+import { DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel } from "./ui/dropdown-menu"
 
 // const isbeta = beszel.hub_version.includes("beta")
 // const imagetag = isbeta ? ":edge" : ""
@@ -74,6 +74,7 @@ export interface DropdownItem {
 export const InstallDropdown = memo(({ items }: { items: DropdownItem[] }) => {
 	return (
 		<DropdownMenuContent align="end">
+			<DropdownMenuLabel>Upstream Beszel agent</DropdownMenuLabel>
 			{items.map((item, index) => {
 				const className = "cursor-pointer flex items-center gap-1.5"
 				return item.url ? (

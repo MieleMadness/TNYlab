@@ -10,6 +10,8 @@ permissions:
 
 jobs:
   goreleaser:
+    # Upstream only. Fork releases require a separate reviewed distribution pipeline.
+    if: github.repository == 'henrygd/beszel'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

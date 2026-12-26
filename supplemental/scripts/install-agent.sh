@@ -1,5 +1,8 @@
 #!/bin/sh
 
+# Inherited upstream example. Never use this to upgrade a TNYlab installation.
+echo "This script installs upstream Beszel. For TNYlab, see the source build in readme.md." >&2
+
 is_alpine() {
   [ -f /etc/alpine-release ]
 }

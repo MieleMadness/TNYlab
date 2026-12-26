@@ -20,14 +20,14 @@ TNYlab is the active Beszel-based monitoring project formerly called OpenCommand
 
 ## Camera dashboard
 
-The camera module is merged and verified with synthetic video. It is not yet deployed to the home dashboard, and the installed DVR's model, channel URLs, and H.264 profiles still need confirmation. See the [setup guide](cameras.md) and [prebuilt preview instructions](cameras-preview.md).
+The merged camera module passed synthetic video tests. A separate private preview displayed four live streams. Generic Windows installation and DVR archive playback or export remain unverified. See the [setup guide](cameras.md) and [prebuilt preview instructions](cameras-preview.md).
 
 - [x] Optional authenticated camera page and dashboard widget, with on-demand H.264 playback, pause, fullscreen, retries, and an optional main-quality profile.
 - [x] Server-side go2rtc credentials, single-use playback tickets, explicit per-camera viewer permissions, bounded connections, and cleanup when playback stops.
 - [x] Docker and native companion examples pinned to go2rtc 1.11.0, with private configuration and loopback-only publication for a native hub.
 - [x] Synthetic four-feed RTSP → go2rtc → TNYlab relay verification, including decoded video, authorization checks, main-profile playback, and consumer cleanup. Actual DVR acceptance remains a separate deployment step.
 - [x] Pass [real-browser synthetic playback checks](https://github.com/MieleMadness/TNYlab/actions/runs/50676204265): four concurrent feeds, quality switching, snapshots, phone-width labels, offscreen cleanup, home/widget navigation, and logout. Headless Chrome did not expose background-tab visibility; lifecycle unit tests cover hidden/foreground behavior.
-- [ ] Validate the Windows preview and Docker companion on the target computer, then confirm the actual DVR feeds and resource use.
+- [ ] Validate the exact Windows preview on a fresh profile with a different recorder or channel layout and measure resource use.
 - [ ] Reconcile this feature with the installed hub's local TNYlab changes, back up the existing hub, deploy through its current startup mechanism, and accept playback and permissions on the devices used at home.
 
 ## Windows next steps

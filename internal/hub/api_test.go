@@ -1708,45 +1708,24 @@ func TestTrustedHeaderUnknownUserWarning(t *testing.T) {
 func TestUpdateEndpoint(t *testing.T) {
 	t.Setenv("CHECK_UPDATES", "true")
 
-	hub, _ := beszelTests.NewTestHub(t.TempDir())
-	defer hub.Cleanup()
-	hub.StartHub()
+	hub, handler := firstUserTestMux(t)
+	t.Cleanup(hub.Cleanup)
+	user, err := beszelTests.CreateUserWithRole(hub, "user@example.com", "password123", "user")
+	require.NoError(t, err)
+	token, err := user.NewAuthToken()
+	require.NoError(t, err)
 
-	// Create test user and get auth token
-	// user, err := beszelTests.CreateUser(hub, "testuser@example.com", "password123")
-	// require.NoError(t, err, "Failed to create test user")
-	// userToken, err := user.NewAuthToken()
-
-	testAppFactory := func(t testing.TB) *pbTests.TestApp {
-		return hub.TestApp
+	get := func(path string) *httptest.ResponseRecorder {
+		req := httptest.NewRequest(http.MethodGet, "/api/beszel/"+path, nil)
+		req.Header.Set("Authorization", token)
+		res := httptest.NewRecorder()
+		handler.ServeHTTP(res, req)
+		return res
 	}
-
-	scenarios := []beszelTests.ApiScenario{
-		{
-			Name:            "update endpoint shouldn't work without auth",
-			Method:          http.MethodGet,
-			URL:             "/api/beszel/update",
-			ExpectedStatus:  401,
-			ExpectedContent: []string{"requires valid"},
-			TestAppFactory:  testAppFactory,
-		},
-		// leave this out for now since it actually makes a request to github
-		// {
-		// 	Name:   "GET /update - with valid auth should succeed",
-		// 	Method: http.MethodGet,
-		// 	URL:    "/api/beszel/update",
-		// 	Headers: map[string]string{
-		// 		"Authorization": userToken,
-		// 	},
-		// 	ExpectedStatus:  200,
-		// 	ExpectedContent: []string{`"v":`},
-		// 	TestAppFactory:  testAppFactory,
-		// },
-	}
-
-	for _, scenario := range scenarios {
-		scenario.Test(t)
-	}
+	info := get("info")
+	require.Equal(t, http.StatusOK, info.Code)
+	require.Contains(t, info.Body.String(), `"cu":false`)
+	require.Equal(t, http.StatusNotFound, get("update").Code)
 }
 
 func TestGetInfoConcurrentWithGetSSHKey(t *testing.T) {

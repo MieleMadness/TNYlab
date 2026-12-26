@@ -1,3 +1,4 @@
+# Inherited build matrix only. TNYlab publication is disabled pending docs/public-release.md.
 version: 2
 
 project_name: beszel
@@ -5,11 +6,11 @@ project_name: beszel
 before:
   hooks:
     - go mod tidy
-    - go generate -run fetchsmartctl ./agent
 
 builds:
   - id: beszel
     binary: beszel
+    flags: [-tags=no_self_update]
     main: internal/cmd/hub/hub.go
     env:
       - CGO_ENABLED=0
@@ -36,6 +37,7 @@ builds:
 
   - id: beszel-agent
     binary: beszel-agent
+    flags: [-tags=no_self_update]
     main: internal/cmd/agent/agent.go
     env:
       - CGO_ENABLED=0
@@ -46,7 +48,7 @@ builds:
       - darwin
       - freebsd
       - openbsd
-      - windows
+      # Windows agent withheld pending smartctl, LHM and PawnIO source review.
     goarch:
       - amd64
       - arm64
@@ -77,13 +79,9 @@ builds:
       - goos: linux
         goarch: mips
         gomips: hardfloat
-      - goos: windows
-        goarch: arm
       - goos: darwin
         goarch: arm
       - goos: darwin
-        goarch: riscv64
-      - goos: windows
         goarch: riscv64
 
   - id: beszel-agent-linux-amd64-glibc
@@ -92,7 +90,7 @@ builds:
     env:
       - CGO_ENABLED=0
     flags:
-      - -tags=glibc
+      - -tags=glibc,no_self_update
     goos:
       - linux
     goarch:
@@ -150,7 +148,7 @@ nfpms:
       interface, simple configuration, and is ready to use out of the box.
       It supports automatic backup, multi-user, OAuth authentication, and
       API access.
-    maintainer: henrygd <hank@henrygd.me>
+    maintainer: TNYlab contributors
     section: net
     ids:
       - beszel-agent
@@ -187,7 +185,7 @@ scoops:
     homepage: "https://beszel.dev"
     description: "Agent for Beszel, a lightweight server monitoring platform."
     license: MIT
-    skip_upload: '{{ if eq (tolower .Env.IS_FORK) "true" }}true{{ else }}auto{{ end }}'
+    skip_upload: "true"
 
 # # Needs choco installed, so doesn't build on linux / default gh workflow :(
 # chocolateys:
@@ -221,7 +219,7 @@ brews:
     homepage: "https://beszel.dev"
     description: "Agent for Beszel, a lightweight server monitoring platform."
     license: MIT
-    skip_upload: '{{ if eq (tolower .Env.IS_FORK) "true" }}true{{ else }}auto{{ end }}'
+    skip_upload: "true"
     extra_install: |
       bin.install "beszel-agent-launcher.sh" => "beszel-agent-launcher"
     caveats: |
@@ -255,7 +253,7 @@ winget:
     release_notes_url: "https://github.com/henrygd/beszel/releases/tag/v{{ .Version }}"
     publisher_support_url: "https://github.com/henrygd/beszel/issues"
     short_description: "Agent for Beszel, a lightweight server monitoring platform."
-    skip_upload: '{{ if eq (tolower .Env.IS_FORK) "true" }}true{{ else }}auto{{ end }}'
+    skip_upload: "true"
     description: |
       Beszel is a lightweight server monitoring platform that includes Docker
       statistics, historical data, and alert functions. It has a friendly web
@@ -280,7 +278,7 @@ winget:
       #     branch: master
 
 release:
-  draft: true
+  disable: true
 
 changelog:
   disable: true

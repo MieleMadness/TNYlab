@@ -1,3 +1,5 @@
+> This inherited chart deploys upstream Beszel. For TNYlab use the [source build](../../../readme.md).
+
 # Beszel Agent Helm Chart
 
 A Kubernetes Helm chart for deploying [Beszel Agent](https://www.beszel.dev/) - a lightweight monitoring agent that collects system metrics and sends them to a central Beszel Hub.
@@ -276,10 +278,12 @@ kind: Secret
 metadata:
   name: my-beszel-secret
 type: Opaque
-data:
-  ssh-key: c3NoLWVkMjU1IDEgQUFBQU...  # base64 encoded SSH public key
-  token: dG9rZW4tdmFsdWU=              # base64 encoded token (optional)
+stringData:
+  ssh-key: "<hub SSH public key>"
+  token: "<agent token>"  # optional
 ```
+
+Replace the placeholders in a private manifest. Kubernetes accepts plain text in `stringData`. Omit the token field if unused. Never commit a completed Secret.
 
 Then reference it in your values:
 

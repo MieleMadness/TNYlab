@@ -1,6 +1,6 @@
 # TNYlab Cameras — Windows preview
 
-This package contains a prebuilt Windows x64 hub with the camera module. **No Go, Bun, or compilation is needed for the isolated trial.** It has not been installed on your existing dashboard or tested with your actual DVR. This preview is not an automatic upgrader: the installed Windows version may contain local TNYlab changes absent from the public repository.
+These instructions apply to the temporary **CI preview artifact** when one is available. It contains Linux and Windows x64 hubs and templates for manual configuration. It has no setup helper, Windows monitoring agent or preconfigured recorder. This is an isolated trial. Do not replace an existing installation or reuse its data directory.
 
 These instructions are included as `README.md` in the preview archive. Paths below are relative to the archive's extracted root. The complete guide is `docs/cameras.md`; companion templates are in `supplemental/docker/cameras`.
 
@@ -18,7 +18,19 @@ if (!(Test-Path $CameraHubBinary -PathType Leaf)) {
 }
 ```
 
-The bundled `SHA256SUMS.txt` records the binary's checksum. Keep the installed hub running with its current executable and data while preparing this separate trial.
+Check the bundled `SHA256SUMS.txt` for corruption before running anything. Compare the revision in `SOURCE-CODE.md` against the trusted workflow run. A bundled checksum alone cannot authenticate the download.
+
+```powershell
+foreach ($Line in Get-Content "SHA256SUMS.txt") {
+    if ($Line -notmatch '^([a-f0-9]{64})  (.+)$') { throw "Invalid checksum manifest." }
+    $Expected = $Matches[1]
+    if ((Get-FileHash -LiteralPath $Matches[2] -Algorithm SHA256 -ErrorAction Stop).Hash -ne $Expected) {
+        throw "Checksum mismatch."
+    }
+}
+```
+
+Keep the installed hub running with its current executable and data while preparing this separate trial.
 
 ## 2. Prepare private configuration
 

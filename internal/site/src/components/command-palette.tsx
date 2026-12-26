@@ -224,14 +224,14 @@ export default memo(function CommandPalette({ open, setOpen }: { open: boolean; 
 						<CommandItem
 							keywords={["help", "oauth", "oidc"]}
 							onSelect={() => {
-								window.location.href = "https://beszel.dev/guide/what-is-beszel"
+								window.location.href = "https://github.com/MieleMadness/TNYlab#readme"
 							}}
 						>
 							<BookIcon className="me-2 size-4" />
 							<span>
 								<Trans>Documentation</Trans>
 							</span>
-							<CommandShortcut>beszel.dev</CommandShortcut>
+							<CommandShortcut>TNYlab</CommandShortcut>
 						</CommandItem>
 					</CommandGroup>
 					{isAdmin() && (

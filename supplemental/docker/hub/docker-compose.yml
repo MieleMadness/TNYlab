@@ -1,3 +1,4 @@
+# Upstream Beszel images only. For the TNYlab hub, build from source as described in readme.md.
 # Docs: https://beszel.dev/guide/hub-installation
 # Env vars: https://beszel.dev/guide/environment-variables
 

@@ -2,6 +2,8 @@ param (
     [switch]$Elevated
 )
 
+Write-Warning "This script targets upstream Beszel. For TNYlab, see the source build in readme.md."
+
 # Stop on first error
 $ErrorActionPreference = "Stop"
 

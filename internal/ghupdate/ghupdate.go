@@ -52,10 +52,10 @@ type HttpClient interface {
 //
 // NB! This plugin is considered experimental and its config options may change in the future.
 type Config struct {
-	// Owner specifies the account owner of the repository (default to "pocketbase").
+	// Owner specifies the account owner of the repository (required).
 	Owner string
 
-	// Repo specifies the name of the repository (default to "pocketbase").
+	// Repo specifies the name of the repository (required).
 	Repo string
 
 	// ArchiveExecutable specifies the name of the executable file in the release archive
@@ -82,9 +82,8 @@ type updater struct {
 	currentVersion string
 }
 
-// ErrSelfUpdateDisabled is returned by Update when the binary was built with
-// the no_self_update build tag.
-var ErrSelfUpdateDisabled = errors.New("self-update is disabled in this build; use your package manager to update")
+// ErrSelfUpdateDisabled is returned before attempting any network or file I/O.
+var ErrSelfUpdateDisabled = errors.New("self-update is disabled in TNYlab, rebuild from reviewed source")
 
 func Update(config Config) (updated bool, err error) {
 	if SelfUpdateDisabled {
@@ -106,12 +105,8 @@ func (p *updater) update() (updated bool, err error) {
 		p.config.DataDir = os.TempDir()
 	}
 
-	if p.config.Owner == "" {
-		p.config.Owner = "henrygd"
-	}
-
-	if p.config.Repo == "" {
-		p.config.Repo = "beszel"
+	if p.config.Owner == "" || p.config.Repo == "" {
+		return false, errors.New("an explicit update repository is required")
 	}
 
 	if p.config.Context == nil {
@@ -245,7 +240,7 @@ func (p *updater) update() (updated bool, err error) {
 
 func FetchLatestRelease(ctx context.Context, client HttpClient, url string) (*release, error) {
 	if url == "" {
-		url = getApiURL(false, "henrygd", "beszel")
+		return nil, errors.New("an explicit release URL is required")
 	}
 
 	req, err := http.NewRequestWithContext(ctx, "GET", url, nil)

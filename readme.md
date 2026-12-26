@@ -1,86 +1,37 @@
 # TNYlab
 
-TNYlab is the active Beszel-based infrastructure monitoring project formerly called **OpenCommand**. Start with the [project roadmap](docs/roadmap.md) or the [historical Windows baseline](docs/opencommand-windows-baseline.md). The [legacy OpenCommand repository](https://github.com/MieleMadness/OpenCommand) retains the original issue and development history.
+TNYlab is a self-hosted monitoring dashboard forked from [Beszel](https://github.com/henrygd/beszel). The hub stores metrics, serves the dashboard and manages alerts. An agent on each monitored host reports system and container statistics. TNYlab adds an optional camera page and dashboard widget for live H.264 video.
 
-TNYlab builds on Beszel. The upstream project overview below describes Beszel's capabilities; it is not a TNYlab release or compatibility claim.
+**Start from source.** This repository does not offer a TNYlab release, installer or supported container image. The [Beszel quick start](https://beszel.dev/guide/getting-started), upstream images and inherited installation scripts install Beszel. They do not include the TNYlab camera module.
 
-## Optional camera dashboard
+## Build and run the hub
 
-TNYlab can display local H.264 camera streams through a private go2rtc companion. The Cameras page and an optional home-dashboard widget use the existing TNYlab login, stop streams when they are no longer visible, and keep camera credentials on the server. Home Assistant and recording software are not required. Camera access is admin-only unless explicitly shared with other user IDs.
+Use a clean checkout on Linux x86-64 with Go 1.27.3 (see [go.mod](go.mod)), Node.js 24 and npm. Run these commands from the repository root. The Go binary embeds the web interface, so build the frontend first.
 
-See the [camera setup guide](docs/cameras.md) for the Docker or native setup, configuration examples, codec requirements, and rollback instructions. The module is disabled until a camera configuration file is supplied.
+```sh
+npm ci --ignore-scripts --no-audit --no-fund --prefix internal/site
+npm run build --prefix internal/site
+mkdir -p build
+CGO_ENABLED=0 go build -tags no_self_update -trimpath -o build/tnylab ./internal/cmd/hub
+./build/tnylab serve --http=127.0.0.1:8090 --dir="$HOME/.local/share/tnylab-trial"
+```
 
-# Beszel
+Open [the local dashboard](http://127.0.0.1:8090) and create the first account. The hub listens on this computer only. Use a fresh, private trial directory and stop the hub with Ctrl+C. Run the same command with the same directory to resume. A new hub has no monitored hosts until you connect an agent.
 
-Beszel is a lightweight server monitoring platform that includes Docker statistics, historical data, and alert functions.
+Self-updates and upstream release checks are disabled by default, even with `CHECK_UPDATES=true`. The build command keeps the `no_self_update` tag explicit. To upgrade, back up the data directory, build the intended TNYlab revision and stop the old hub before switching binaries. Never start two hubs against one data directory.
 
-It has a friendly web interface, simple configuration, and is ready to use out of the box. It supports automatic backup, multi-user, OAuth authentication, and API access.
+## Optional live cameras
 
-[![agent Docker Image Size](https://img.shields.io/docker/image-size/henrygd/beszel-agent/latest?logo=docker&label=agent%20image%20size)](https://hub.docker.com/r/henrygd/beszel-agent)
-[![hub Docker Image Size](https://img.shields.io/docker/image-size/henrygd/beszel/latest?logo=docker&label=hub%20image%20size)](https://hub.docker.com/r/henrygd/beszel)
-[![MIT license](https://img.shields.io/github/license/henrygd/beszel?color=%239944ee)](https://github.com/henrygd/beszel/blob/main/LICENSE)
-[![Crowdin](https://badges.crowdin.net/beszel/localized.svg)](https://crowdin.com/project/beszel)
+The [camera setup guide](docs/cameras.md) covers a Windows hub, a private go2rtc companion, Docker and native configuration, and rollback. Cameras stay disabled until the hub receives a catalog. Only administrators and explicitly authorized users can view a camera. Keep recorder credentials on the server and all completed configuration outside the checkout.
 
-![Screenshot of Beszel dashboard and system page, side by side. The dashboard shows metrics from multiple connected systems, while the system page shows detailed metrics for a single system.](https://henrygd-assets.b-cdn.net/beszel/screenshot-new.png)
+Four live streams have worked in one private installation. Verify your recorder's stream paths and codecs separately. The module does not provide DVR archive playback or export.
 
-## Features
+## Project history and security
 
-- **Lightweight**: Smaller and less resource-intensive than leading solutions.
-- **Simple**: Easy setup with little manual configuration required.
-- **Alerts**: Configurable alerts for most metrics. Supports many notification services.
-- **Docker stats**: Tracks CPU, memory, and network usage history for each container.
-- **Network monitoring**: Monitor response time and interruptions directly from agents.
-- **S.M.A.R.T.**: Disk health data and notifications on drive failure.
-- **Multi-user**: Users manage their own systems. Admins can share systems across users.
-- **OAuth / OIDC**: Supports many OAuth2 providers. Password auth can be disabled.
-- **Automatic backups**: Save to and restore from disk or S3-compatible storage.
-<!-- - **REST API**: Use or update your data in your own scripts and applications. -->
+TNYlab was formerly called [OpenCommand](https://github.com/MieleMadness/OpenCommand). The [roadmap](docs/roadmap.md) tracks development and links to the original issues. The [Windows baseline](docs/opencommand-windows-baseline.md) describes earlier work. Some names, including the Go module path and environment variables, retain Beszel conventions for compatibility.
 
-## Architecture
+See [SECURITY.md](SECURITY.md) for private reporting and guidance on what to redact before sharing diagnostics.
 
-Beszel consists of two main components: the **hub** and the **agent**.
+## License and attribution
 
-- **Hub**: A web application built on [PocketBase](https://pocketbase.io/) that provides a dashboard for viewing and managing connected systems.
-- **Agent**: Runs on each system you want to monitor and communicates system metrics to the hub.
-
-## Getting started
-
-The [quick start guide](https://beszel.dev/guide/getting-started) and other documentation is available on our website, [beszel.dev](https://beszel.dev). You'll be up and running in a few minutes.
-
-## Screenshots
-
-![Dashboard](https://beszel.dev/image/dashboard.png)
-![System page](https://beszel.dev/image/system-full.png)
-![Notification Settings](https://beszel.dev/image/settings-notifications.png)
-
-## Supported metrics
-
-- **CPU usage** - Host system and Docker / Podman containers.
-- **Memory usage** - Host system and containers. Includes swap and ZFS ARC.
-- **Disk usage** - Host system. Supports multiple partitions and devices.
-- **Disk I/O** - Host system. Supports multiple partitions and devices.
-- **Network usage** - Host system and containers.
-- **Load average** - Host system.
-- **Temperature** - Host system sensors.
-- **Fan speed** - Host system sensors (Linux, via `/sys/class/hwmon`).
-- **GPU usage / power draw** - Nvidia, AMD, and Intel.
-- **Battery charge** - Host system and some peripherals.
-- **Containers** - Status and metrics of all running Docker / Podman containers.
-- **S.M.A.R.T.** - Host system disk health (includes eMMC wear/EOL and Linux mdraid array health via sysfs when available).
-- **ZFS** - Pool capacity, usage, health, I/O throughput, scrub status, and per-dataset usage.
-
-## Help and discussion
-
-Please search existing issues and discussions before opening a new one. I try my best to respond, but may not always have time to do so.
-
-#### Bug reports and feature requests
-
-Bug reports and feature requests can be posted on [GitHub issues](https://github.com/henrygd/beszel/issues).
-
-#### Support and general discussion
-
-Support requests and general discussion can be posted on [GitHub discussions](https://github.com/henrygd/beszel/discussions) or the community-run [Matrix room](https://matrix.to/#/#beszel:matrix.org): `#beszel:matrix.org`.
-
-## License
-
-Beszel is licensed under the MIT License. See the [LICENSE](LICENSE) file for more details.
+TNYlab retains Beszel's [MIT license and copyright notice](LICENSE) (© 2024 henrygd). See the [third-party notices](THIRD-PARTY-NOTICES.md) and [release checklist](docs/public-release.md). Windows agent distribution still requires verification of the exact sources, licenses and redistribution requirements for smartctl, LibreHardwareMonitor and PawnIO.

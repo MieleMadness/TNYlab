@@ -2,6 +2,8 @@ param (
     [switch]$Elevated
 )
 
+Write-Warning "This script targets upstream Beszel. For TNYlab, see the source build in readme.md."
+
 # Beszel Agent Upgrade Wrapper
 # This script downloads and executes the latest upgrade script from GitHub
 

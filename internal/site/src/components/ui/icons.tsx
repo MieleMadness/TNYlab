@@ -1,5 +1,8 @@
 import type { SVGProps } from "react"
 
+// Modified SVGs adapted to React with simplified paths, local styling and accessibility attributes.
+// See THIRD-PARTY-NOTICES.md for icon sources and licenses.
+
 // linux-logo-bold from https://github.com/phosphor-icons/core (MIT license)
 export function TuxIcon(props: SVGProps<SVGSVGElement>) {
 	return (
@@ -26,7 +29,7 @@ export function WindowsIcon(props: SVGProps<SVGSVGElement>) {
 	)
 }
 
-// teenyicons (MIT) https://github.com/teenyicons/teenyicons/blob/master/LICENSE
+// UIW apple (MIT) https://github.com/uiwjs/icons
 export function AppleIcon(props: SVGProps<SVGSVGElement>) {
 	return (
 		<svg aria-hidden="true" viewBox="0 0 20 20" {...props}>
@@ -38,14 +41,21 @@ export function AppleIcon(props: SVGProps<SVGSVGElement>) {
 	)
 }
 
-// Apache 2.0 https://github.com/Templarian/MaterialDesign/blob/master/LICENSE
+// BSD lettering drawn for this interface.
 export function FreeBsdIcon(props: SVGProps<SVGSVGElement>) {
 	return (
-		<svg aria-hidden="true" viewBox="0 0 24 24" {...props}>
-			<path
-				fill="currentColor"
-				d="M2.7 2C3.5 2 6 3.2 6 3.2 4.8 4 3.7 5 3 6.4 2.1 4.8 1.3 2.9 2 2.2l.7-.2m18.1.1c.4 0 .8 0 1 .2 1 1.1-2 5.8-2.4 6.4-.5.5-1.8 0-2.9-1-1-1.2-1.5-2.4-1-3 .4-.4 3.6-2.4 5.3-2.6m-8.8.5c1.3 0 2.5.2 3.7.7l-1 .7c-1 1-.6 2.8 1 4.4 1 1 2.1 1.6 3 1.6a2 2 0 0 0 1.5-.6l.7-1a9.7 9.7 0 1 1-18.6 3.8A9.7 9.7 0 0 1 12 2.7"
-			/>
+		<svg
+			aria-hidden="true"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="1.8"
+			strokeLinecap="round"
+			strokeLinejoin="round"
+			{...props}
+		>
+			<path d="M2 5h20M2 19h20" />
+			<path d="M2 12h3a2 2 0 0 0 0-4H2v8h3a2 2 0 0 0 0-4M14 8h-2a2 2 0 0 0 0 4h.5a2 2 0 0 1 0 4H10M17 8h1a4 4 0 0 1 0 8h-1z" />
 		</svg>
 	)
 }
@@ -60,7 +70,7 @@ export function DockerIcon(props: SVGProps<SVGSVGElement>) {
 	)
 }
 
-// MingCute Apache License 2.0 https://github.com/Richard9394/MingCute
+// MingCute rows-3-line Apache License 2.0 https://github.com/Richard9394/MingCute
 export function Rows(props: SVGProps<SVGSVGElement>) {
 	return (
 		<svg aria-hidden="true" viewBox="0 0 24 24" {...props}>
@@ -94,10 +104,18 @@ export function ChartMax(props: SVGProps<SVGSVGElement>) {
 	)
 }
 
-// Lucide https://github.com/lucide-icons/lucide (not in package for some reason)
+// Lucide ethernet-port (ISC) https://github.com/lucide-icons/lucide
 export function EthernetIcon(props: SVGProps<SVGSVGElement>) {
 	return (
-		<svg aria-hidden="true" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="2" viewBox="0 0 24 24" {...props}>
+		<svg
+			aria-hidden="true"
+			fill="none"
+			stroke="currentColor"
+			strokeLinecap="round"
+			strokeWidth="2"
+			viewBox="0 0 24 24"
+			{...props}
+		>
 			<path d="m15 20 3-3h2a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2l3 3zM6 8v1m4-1v1m4-1v1m4-1v1" />
 		</svg>
 	)
@@ -112,7 +130,7 @@ export function ThermometerIcon(props: SVGProps<SVGSVGElement>) {
 	)
 }
 
-// Huge icons (MIT)
+// Hugeicons gpu (MIT) https://github.com/hugeicons/hugeicons-react
 export function GpuIcon(props: SVGProps<SVGSVGElement>) {
 	return (
 		<svg aria-hidden="true" viewBox="0 0 24 24" {...props} stroke="currentColor" fill="none" strokeWidth="2">
@@ -122,7 +140,7 @@ export function GpuIcon(props: SVGProps<SVGSVGElement>) {
 	)
 }
 
-// Remix icons (Apache 2.0) https://github.com/Remix-Design/RemixIcon/blob/master/License
+// Remix Icon hourglass-2-fill (Apache 2.0) https://github.com/Remix-Design/RemixIcon/blob/v4.6.0/License
 export function HourglassIcon(props: SVGProps<SVGSVGElement>) {
 	return (
 		<svg aria-hidden="true" viewBox="0 0 24 24" {...props} fill="currentColor">
@@ -131,7 +149,7 @@ export function HourglassIcon(props: SVGProps<SVGSVGElement>) {
 	)
 }
 
-// Apache 2.0 https://github.com/Templarian/MaterialDesign/blob/master/LICENSE
+// SVG Logos websocket (collection CC0) https://github.com/gilbarbara/logos
 export function WebSocketIcon(props: SVGProps<SVGSVGElement>) {
 	return (
 		<svg aria-hidden="true" viewBox="0 0 256 193" {...props} fill="currentColor">
@@ -189,7 +207,15 @@ export function PlugChargingIcon(props: SVGProps<SVGSVGElement>) {
 // Lucide Icons (ISC) - used for ports
 export function SquareArrowRightEnterIcon(props: SVGProps<SVGSVGElement>) {
 	return (
-		<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" {...props}>
+		<svg
+			aria-hidden="true"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="2"
+			strokeLinecap="round"
+			{...props}
+		>
 			<path d="m10 16 4-4-4-4" />
 			<path d="M3 12h11" />
 			<path d="M3 8V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3" />
@@ -197,11 +223,21 @@ export function SquareArrowRightEnterIcon(props: SVGProps<SVGSVGElement>) {
 	)
 }
 
-// simple-icons (CC0) https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md
+// Stacked guest displays drawn for this interface.
 export function ProxmoxIcon(props: SVGProps<SVGSVGElement>) {
 	return (
-		<svg aria-hidden="true" viewBox="0 0 24 24" {...props} stroke="currentColor" strokeWidth="1.5" fill="none">
-			<path d="M5 1.8c-1.2.6-1.2.7-.1 1.8l7 7.8c.2 0 8-8.6 8.1-8.8l-.5-.5q-.5-.5-1.7-.5c-1.6-.1-2.2.2-4.1 2.4L12 6 10.4 4 8 1.9c-.8-.4-2.4-.5-3.2 0M1.2 4.4q-1.2.5-1.3.8l3 3.5L5.8 12l-3 3.3L0 18.8c.1.5 1.5 1 2.6 1 1.7 0 2-.2 5.6-4.1l3.2-3.7a74 74 0 0 0-7.1-7.5c-.9-.4-2.2-.5-3-.1m18.5 0q-.7.4-4 4L12.6 12l3.3 3.7c3.5 3.9 3.9 4.2 5.6 4.2 1 0 2.4-.6 2.5-1 0-.2-1.3-1.8-2.9-3.6L18 12l3-3.3c1.6-1.8 3-3.3 2.9-3.5 0-.4-1.4-1-2.5-1q-1 0-1.7.3M8 17l-4 4.4.5.6q.6.4 1.7.4c1.6.1 2.2-.2 4.2-2.5l1.6-1.8 1.7 1.8c2 2.3 2.5 2.6 4 2.5q1.3 0 1.8-.4t.5-.6c0-.2-7.9-8.8-8-8.8z" />
+		<svg
+			aria-hidden="true"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="1.8"
+			strokeLinecap="round"
+			strokeLinejoin="round"
+			{...props}
+		>
+			<rect x="7" y="8" width="15" height="11" rx="2" />
+			<path d="M3.5 14H3a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2m-6 17h7m-3.5-3v3" />
 		</svg>
 	)
 }

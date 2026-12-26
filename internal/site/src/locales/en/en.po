@@ -60,6 +60,10 @@ msgstr "{count, plural, one {{countString} hour} other {{countString} hours}}"
 msgid "{count, plural, one {{countString} minute} few {{countString} minutes} many {{countString} minutes} other {{countString} minutes}}"
 msgstr "{count, plural, one {{countString} minute} few {{countString} minutes} many {{countString} minutes} other {{countString} minutes}}"
 
+#: src/components/ui/data-table-selection.tsx
+msgid "{count} selected"
+msgstr "{count} selected"
+
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "{daysLeft, plural, one {# day} other {# days}}"
 msgstr "{daysLeft, plural, one {# day} other {# days}}"
@@ -69,8 +73,24 @@ msgid "{diskName} I/O"
 msgstr "{diskName} I/O"
 
 #: src/components/systems-table/systems-table-columns.tsx
-msgid "{numFailed, plural, one {# failed service} other {# failed services}}"
-msgstr "{numFailed, plural, one {# failed service} other {# failed services}}"
+msgid "{n, plural, one {# container with issues} other {# containers with issues}}"
+msgstr "{n, plural, one {# container with issues} other {# containers with issues}}"
+
+#: src/components/systems-table/systems-table-columns.tsx
+msgid "{n, plural, one {# container} other {# containers}}"
+msgstr "{n, plural, one {# container} other {# containers}}"
+
+#: src/components/systems-table/systems-table-columns.tsx
+msgid "{n, plural, one {# failed service} other {# failed services}}"
+msgstr "{n, plural, one {# failed service} other {# failed services}}"
+
+#: src/components/systems-table/systems-table-columns.tsx
+msgid "{n, plural, one {# service} other {# services}}"
+msgstr "{n, plural, one {# service} other {# services}}"
+
+#: src/components/systems-table/systems-table-columns.tsx
+#~ msgid "{numFailed, plural, one {# failed service} other {# failed services}}"
+#~ msgstr "{numFailed, plural, one {# failed service} other {# failed services}}"
 
 #: src/components/active-alerts.tsx
 msgid "{systemCount, plural, one {Across # system} other {Across # systems}}"
@@ -85,16 +105,16 @@ msgid "{total, plural, one {# update} other {# updates}}"
 msgstr "{total, plural, one {# update} other {# updates}}"
 
 #: src/components/systems-table/systems-table-columns.tsx
-msgid "{totalCount, plural, one {# service} other {# services}}"
-msgstr "{totalCount, plural, one {# service} other {# services}}"
+#~ msgid "{totalCount, plural, one {# service} other {# services}}"
+#~ msgstr "{totalCount, plural, one {# service} other {# services}}"
 
 #: src/components/alerts-history-columns.tsx
 msgid "{value, plural, one {# day} other {# days}}"
 msgstr "{value, plural, one {# day} other {# days}}"
 
 #: src/lib/utils.ts
-msgid "1 hour"
-msgstr "1 hour"
+#~ msgid "1 hour"
+#~ msgstr "1 hour"
 
 #. Load average
 #: src/components/routes/system/charts/load-average-chart.tsx
@@ -102,16 +122,16 @@ msgid "1 min"
 msgstr "1 min"
 
 #: src/lib/utils.ts
-msgid "1 minute"
-msgstr "1 minute"
+#~ msgid "1 minute"
+#~ msgstr "1 minute"
 
 #: src/lib/utils.ts
-msgid "1 week"
-msgstr "1 week"
+#~ msgid "1 week"
+#~ msgstr "1 week"
 
 #: src/lib/utils.ts
-msgid "12 hours"
-msgstr "12 hours"
+#~ msgid "12 hours"
+#~ msgstr "12 hours"
 
 #. Load average
 #: src/components/routes/system/charts/load-average-chart.tsx
@@ -119,17 +139,21 @@ msgid "15 min"
 msgstr "15 min"
 
 #: src/lib/utils.ts
-msgid "24 hours"
-msgstr "24 hours"
+#~ msgid "24 hours"
+#~ msgstr "24 hours"
 
 #: src/lib/utils.ts
-msgid "30 days"
-msgstr "30 days"
+#~ msgid "30 days"
+#~ msgstr "30 days"
 
 #. Load average
 #: src/components/routes/system/charts/load-average-chart.tsx
 msgid "5 min"
 msgstr "5 min"
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Accepted status codes"
+msgstr "Accepted status codes"
 
 #. Table column
 #: src/components/routes/settings/quiet-hours.tsx
@@ -165,6 +189,7 @@ msgstr "Add"
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
+#: src/components/system-actions-button.tsx
 msgid "Add {foo}"
 msgstr "Add {foo}"
 
@@ -234,6 +259,23 @@ msgstr "All Containers"
 msgid "All Systems"
 msgstr "All Systems"
 
+#: src/components/systems-table/systems-table-columns.tsx
+msgid "AP · client avg"
+msgstr "AP · client avg"
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "API key"
+msgstr "API key"
+
+#: src/components/routes/settings/api-keys.tsx
+#: src/components/routes/settings/layout.tsx
+msgid "API Keys"
+msgstr "API Keys"
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "API keys let scripts and integrations use the Beszel API as your user. A key has the same access as your account and works until it expires or is revoked."
+msgstr "API keys let scripts and integrations use the Beszel API as your user. A key has the same access as your account and works until it expires or is revoked."
+
 #: src/components/system-actions-button.tsx
 msgid "Are you sure you want to delete {name}?"
 msgstr "Are you sure you want to delete {name}?"
@@ -243,17 +285,26 @@ msgstr "Are you sure you want to delete {name}?"
 msgid "Are you sure?"
 msgstr "Are you sure?"
 
+#: src/components/routes/cameras.tsx
+msgid "Ask your administrator to enable camera viewing or share a camera with your account."
+msgstr "Ask your administrator to enable camera viewing or share a camera with your account."
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
+#: src/components/network-monitors-table/network-monitors-columns.tsx
+msgid "Auto"
+msgstr "Auto"
+
 #: src/components/copy-to-clipboard.tsx
 msgid "Automatic copy requires a secure context."
 msgstr "Automatic copy requires a secure context."
 
-#: src/components/routes/system/storage-pools-table.tsx
-msgctxt "Disk space available"
+#. Package version available to install
+#: src/components/routes/system/package-updates-table.tsx
 msgid "Available"
 msgstr "Available"
 
-#. Package version available to install
-#: src/components/routes/system/package-updates-table.tsx
+#: src/components/routes/system/storage-pools-table.tsx
+msgctxt "Disk space available"
 msgid "Available"
 msgstr "Available"
 
@@ -317,6 +368,10 @@ msgstr "Avg 1h"
 msgid "Backups"
 msgstr "Backups"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Balloon minimum"
+msgstr "Balloon minimum"
+
 #: src/components/routes/system/charts/network-charts.tsx
 #: src/lib/alerts.ts
 msgid "Bandwidth"
@@ -373,6 +428,10 @@ msgstr "Bits (Kbps, Mbps, Gbps)"
 msgid "Boot state"
 msgstr "Boot state"
 
+#: src/components/cameras/camera-grid.tsx
+msgid "Browser unsupported"
+msgstr "Browser unsupported"
+
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Bulk Add"
@@ -391,6 +450,27 @@ msgstr "Bytes (KB/s, MB/s, GB/s)"
 msgid "Cache / Buffers"
 msgstr "Cache / Buffers"
 
+#: src/components/routes/cameras.tsx
+msgid "Camera setup guide"
+msgstr "Camera setup guide"
+
+#: src/components/cameras/camera-grid.tsx
+msgid "Camera source unavailable"
+msgstr "Camera source unavailable"
+
+#: src/components/routes/cameras.tsx
+msgid "Camera viewing is not enabled yet."
+msgstr "Camera viewing is not enabled yet."
+
+#: src/components/cameras/camera-widget.tsx
+#: src/components/command-palette.tsx
+#: src/components/navbar.tsx
+#: src/components/navbar.tsx
+#: src/components/routes/cameras.tsx
+#: src/components/routes/cameras.tsx
+msgid "Cameras"
+msgstr "Cameras"
+
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Can reload"
 msgstr "Can reload"
@@ -405,6 +485,7 @@ msgstr "Can stop"
 
 #: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
+#: src/components/routes/settings/api-keys.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/system-actions-button.tsx
 msgid "Cancel"
@@ -482,6 +563,10 @@ msgstr "Check {email} for a reset link."
 msgid "Check logs for more details."
 msgstr "Check logs for more details."
 
+#: src/components/cameras/camera-grid.tsx
+msgid "Check the camera connection, its H.264 video setting, and the local streaming service. Press Retry after correcting the source."
+msgstr "Check the camera connection, its H.264 video setting, and the local streaming service. Press Retry after correcting the source."
+
 #: src/components/routes/settings/heartbeat.tsx
 msgid "Check your monitoring service"
 msgstr "Check your monitoring service"
@@ -495,17 +580,28 @@ msgstr "Check your notification service"
 msgid "Checked {0}"
 msgstr "Checked {0}"
 
+#: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Checks that an A record exists."
+msgstr "Checks that an A record exists."
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Checks that an AAAA record exists."
+msgstr "Checks that an AAAA record exists."
+
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "Checksum errors"
 msgstr "Checksum errors"
 
 #: src/components/containers-table/containers-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/systems-table/systems-table.tsx
+#: src/components/ui/data-table-selection.tsx
+#: src/components/ui/data-table-selection.tsx
 msgid "Clear"
 msgstr "Clear"
 
@@ -533,6 +629,10 @@ msgstr "Click on a pool to view vdev and dataset details."
 msgid "Click on a system to view more information."
 msgstr "Click on a system to view more information."
 
+#: src/components/proxmox-table/proxmox-table.tsx
+msgid "Click on a VM or container to view more information."
+msgstr "Click on a VM or container to view more information."
+
 #: src/components/ui/input-copy.tsx
 msgid "Click to copy"
 msgstr "Click to copy"
@@ -549,6 +649,15 @@ msgstr "Compare with other systems"
 #: src/components/network-monitors-table/network-monitors-table.tsx
 msgid "Compare with other targets"
 msgstr "Compare with other targets"
+
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Configuration"
+msgstr "Configuration"
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Configuration unavailable"
+msgstr "Configuration unavailable"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Configure how you receive alert notifications."
@@ -567,6 +676,14 @@ msgstr "Confirm password"
 msgid "Conflicts"
 msgstr "Conflicts"
 
+#: src/components/routes/cameras.tsx
+msgid "Connect a local streaming service and choose which cameras each account can view. Your existing DVR keeps recording as usual."
+msgstr "Connect a local streaming service and choose which cameras each account can view. Your existing DVR keeps recording as usual."
+
+#: src/components/cameras/camera-grid.tsx
+msgid "Connecting"
+msgstr "Connecting"
+
 #: src/components/active-alerts.tsx
 msgid "Connection is down"
 msgstr "Connection is down"
@@ -580,6 +697,7 @@ msgid "Container Health"
 msgstr "Container Health"
 
 #: src/components/routes/system.tsx
+#: src/components/systems-table/systems-table-columns.tsx
 msgid "Containers"
 msgstr "Containers"
 
@@ -648,6 +766,10 @@ msgstr "Copy the installation command for the agent below, or register agents au
 msgid "Copy the<0>docker-compose.yml</0> content for the agent below, or register agents automatically with a <1>universal token</1>."
 msgstr "Copy the<0>docker-compose.yml</0> content for the agent below, or register agents automatically with a <1>universal token</1>."
 
+#: src/components/routes/settings/api-keys.tsx
+msgid "Copy this key now. It won't be shown again."
+msgstr "Copy this key now. It won't be shown again."
+
 #: src/components/token-value.tsx
 #: src/components/token-value.tsx
 msgid "Copy token"
@@ -663,6 +785,7 @@ msgid "Core"
 msgstr "Core"
 
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "CPU"
@@ -699,6 +822,10 @@ msgstr "CPU Time Breakdown"
 msgid "CPU Usage"
 msgstr "CPU Usage"
 
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "CPU utilization of VMs and LXC containers"
+msgstr "CPU utilization of VMs and LXC containers"
+
 #: src/components/routes/settings/quiet-hours.tsx
 msgid "Create"
 msgstr "Create"
@@ -706,6 +833,11 @@ msgstr "Create"
 #: src/components/login/auth-form.tsx
 msgid "Create account"
 msgstr "Create account"
+
+#: src/components/routes/settings/api-keys.tsx
+#: src/components/routes/settings/api-keys.tsx
+msgid "Create API key"
+msgstr "Create API key"
 
 #. Context: date created
 #: src/components/alerts-history-columns.tsx
@@ -772,6 +904,7 @@ msgid "Default time period"
 msgstr "Default time period"
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/system/smart-table.tsx
@@ -800,10 +933,20 @@ msgstr "Device"
 msgid "Discharging"
 msgstr "Discharging"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Disk"
 msgstr "Disk"
+
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Disk I/O"
+msgstr "Disk I/O"
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Disk throughput of VMs and LXC containers"
+msgstr "Disk throughput of VMs and LXC containers"
 
 #: src/components/routes/settings/general.tsx
 msgid "Disk unit"
@@ -936,7 +1079,9 @@ msgstr "Ephemeral"
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
+#: src/components/routes/settings/api-keys.tsx
 #: src/components/routes/settings/config-yaml.tsx
 #: src/components/routes/settings/heartbeat.tsx
 #: src/components/routes/settings/heartbeat.tsx
@@ -948,6 +1093,10 @@ msgstr "Ephemeral"
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Error"
 msgstr "Error"
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Every API key you have created will stop working immediately, and you will be signed out of other devices."
+msgstr "Every API key you have created will stop working immediately, and you will be signed out of other devices."
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "Example:"
@@ -976,6 +1125,14 @@ msgstr "Exited active"
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "Expired"
 msgstr "Expired"
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Expires {expires}"
+msgstr "Expires {expires}"
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Expires after"
+msgstr "Expires after"
 
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "Expires after one hour or on hub restart."
@@ -1016,6 +1173,10 @@ msgstr "Failed to authenticate"
 #: src/components/network-monitors-table/network-monitors-table.tsx
 msgid "Failed to delete monitors."
 msgstr "Failed to delete monitors."
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Failed to load guest details"
+msgstr "Failed to load guest details"
 
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1059,6 +1220,7 @@ msgstr "Fans"
 
 #: src/components/containers-table/containers-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/system/chart-card.tsx
 #: src/components/routes/system/package-updates-table.tsx
@@ -1104,10 +1266,18 @@ msgstr "FreeBSD command"
 msgid "Full"
 msgstr "Full"
 
+#: src/components/cameras/camera-grid.tsx
+msgid "Full quality"
+msgstr "Full quality"
+
 #: src/components/containers-table/containers-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Fullscreen"
 msgstr "Fullscreen"
+
+#: src/components/cameras/camera-grid.tsx
+msgid "Fullscreen is not available in this browser."
+msgstr "Fullscreen is not available in this browser."
 
 #. Context: General settings
 #: src/components/routes/settings/general.tsx
@@ -1157,6 +1327,19 @@ msgstr "Heartbeat Monitoring"
 msgid "Heartbeat sent successfully"
 msgstr "Heartbeat sent successfully"
 
+#. Package update held back by a phased rollout
+#: src/components/routes/system/package-updates-table.tsx
+msgid "Held back"
+msgstr "Held back"
+
+#: src/components/routes/system/package-updates-table.tsx
+msgid "Held back by a phased rollout."
+msgstr "Held back by a phased rollout."
+
+#: src/components/cameras/camera-widget.tsx
+msgid "Hide"
+msgstr "Hide"
+
 #: src/components/logs-display.tsx
 msgid "Hide timestamps"
 msgstr "Hide timestamps"
@@ -1165,6 +1348,10 @@ msgstr "Hide timestamps"
 #: src/components/token-value.tsx
 msgid "Hide token"
 msgstr "Hide token"
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "High availability"
+msgstr "High availability"
 
 #: src/components/add-system.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
@@ -1175,6 +1362,10 @@ msgstr "Homebrew command"
 #: src/components/add-system.tsx
 msgid "Host / IP"
 msgstr "Host / IP"
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Hostname"
+msgstr "Hostname"
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "HTTP Method"
@@ -1241,6 +1432,15 @@ msgstr "Interval (seconds)"
 msgid "Invalid email address."
 msgstr "Invalid email address."
 
+#: src/components/network-monitors-table/network-monitors-columns.tsx
+msgid "IP"
+msgstr "IP"
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
+#: src/components/network-monitors-table/network-monitors-columns.tsx
+msgid "IP Version"
+msgstr "IP Version"
+
 #: src/components/routes/settings/general.tsx
 msgid "Language"
 msgstr "Language"
@@ -1261,6 +1461,19 @@ msgstr "Lifecycle"
 #: src/components/systemd-table/systemd-table.tsx
 msgid "limit"
 msgstr "limit"
+
+#: src/components/cameras/camera-grid.tsx
+msgid "Live"
+msgstr "Live"
+
+#. placeholder {0}: camera.name
+#: src/components/cameras/camera-grid.tsx
+msgid "Live view: {0}"
+msgstr "Live view: {0}"
+
+#: src/components/cameras/camera-widget.tsx
+msgid "Live views when you need them."
+msgstr "Live views when you need them."
 
 #: src/components/routes/system/charts/load-average-chart.tsx
 msgid "Load Average"
@@ -1287,10 +1500,23 @@ msgstr "Load Avg"
 msgid "Load state"
 msgstr "Load state"
 
+#: src/components/cameras/camera-widget.tsx
+msgid "Loading camera controls…"
+msgstr "Loading camera controls…"
+
+#: src/components/routes/cameras.tsx
+msgid "Loading cameras…"
+msgstr "Loading cameras…"
+
+#: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Loading..."
 msgstr "Loading..."
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Lock"
+msgstr "Lock"
 
 #: src/components/navbar.tsx
 #: src/components/navbar.tsx
@@ -1357,6 +1583,8 @@ msgid "Max 1h"
 msgstr "Max 1h"
 
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/info-bar.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1382,6 +1610,10 @@ msgstr "Memory Usage"
 msgid "Memory usage of containers"
 msgstr "Memory usage of containers"
 
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Memory usage of VMs and LXC containers"
+msgstr "Memory usage of VMs and LXC containers"
+
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "Min 1h"
@@ -1400,6 +1632,7 @@ msgstr "Model"
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
+#: src/components/system-actions-button.tsx
 msgid "Monitor"
 msgstr "Monitor"
 
@@ -1414,12 +1647,14 @@ msgstr "Mountpoint"
 #: src/components/add-system.tsx
 #: src/components/alerts-history-columns.tsx
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Name"
 msgstr "Name"
 
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Net"
 msgstr "Net"
@@ -1458,10 +1693,18 @@ msgstr "Network traffic of containers"
 msgid "Network traffic of public interfaces"
 msgstr "Network traffic of public interfaces"
 
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Network traffic of VMs and LXC containers"
+msgstr "Network traffic of VMs and LXC containers"
+
 #. Context: Bytes or bits
 #: src/components/routes/settings/general.tsx
 msgid "Network unit"
 msgstr "Network unit"
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Never"
+msgstr "Never"
 
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1469,9 +1712,17 @@ msgstr "Network unit"
 msgid "No"
 msgstr "No"
 
+#: src/components/routes/cameras.tsx
+msgid "No cameras are available for this account."
+msgstr "No cameras are available for this account."
+
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "No detail data for this pool."
 msgstr "No detail data for this pool."
+
+#: src/components/proxmox-table/proxmox-table.tsx
+msgid "No guests found."
+msgstr "No guests found."
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "No logs found."
@@ -1486,6 +1737,7 @@ msgstr "No results found."
 #: src/components/containers-table/containers-table.tsx
 #: src/components/containers-table/containers-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/smart-table.tsx
@@ -1510,6 +1762,10 @@ msgstr "No targets found."
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "None"
 msgstr "None"
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Notes"
+msgstr "Notes"
 
 #: src/components/command-palette.tsx
 #: src/components/routes/settings/layout.tsx
@@ -1556,6 +1812,10 @@ msgstr "One-time"
 msgid "One-time password"
 msgstr "One-time password"
 
+#: src/components/cameras/camera-widget.tsx
+msgid "Open cameras"
+msgstr "Open cameras"
+
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
@@ -1567,12 +1827,20 @@ msgid "Open menu"
 msgstr "Open menu"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Optional. Defaults to any status code below 400."
+msgstr "Optional. Defaults to any status code below 400."
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Optional. Defaults to the agent's system resolver."
 msgstr "Optional. Defaults to the agent's system resolver."
 
 #: src/components/login/auth-form.tsx
 msgid "Or continue with"
 msgstr "Or continue with"
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "OS type"
+msgstr "OS type"
 
 #. Package version
 #: src/components/routes/system/cpu-sheet.tsx
@@ -1590,6 +1858,10 @@ msgid "Package"
 msgstr "Package"
 
 #: src/components/routes/system/package-updates-table.tsx
+msgid "Package details will be refreshed when the system is back online."
+msgstr "Package details will be refreshed when the system is back online."
+
+#: src/components/routes/system/package-updates-table.tsx
 msgid "Package Updates"
 msgstr "Package Updates"
 
@@ -1597,6 +1869,8 @@ msgstr "Package Updates"
 msgid "Packet loss (%)"
 msgstr "Packet loss (%)"
 
+#: src/components/command-palette.tsx
+#: src/components/command-palette.tsx
 #: src/components/command-palette.tsx
 #: src/components/command-palette.tsx
 #: src/components/command-palette.tsx
@@ -1645,10 +1919,22 @@ msgid "Patch"
 msgstr "Patch"
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/system-actions-button.tsx
 msgid "Pause"
 msgstr "Pause"
 
+#. placeholder {0}: camera.name
+#: src/components/cameras/camera-grid.tsx
+msgid "Pause {0}"
+msgstr "Pause {0}"
+
+#: src/components/cameras/camera-grid.tsx
+msgid "Pause all"
+msgstr "Pause all"
+
+#: src/components/cameras/camera-grid.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Paused"
 msgstr "Paused"
@@ -1682,9 +1968,27 @@ msgstr "Permanent"
 msgid "Persistence"
 msgstr "Persistence"
 
+#. Package updates held back by a phased rollout
+#: src/components/routes/system/package-updates-table.tsx
+msgid "Phased: {phasedCount}"
+msgstr "Phased: {phasedCount}"
+
 #: src/components/routes/system/raw-capacity-label.tsx
 msgid "Physical device space. True usable capacity is unknown. Pool disk usage alerts are disabled."
 msgstr "Physical device space. True usable capacity is unknown. Pool disk usage alerts are disabled."
+
+#. placeholder {0}: camera.name
+#: src/components/cameras/camera-grid.tsx
+msgid "Play {0}"
+msgstr "Play {0}"
+
+#: src/components/cameras/camera-grid.tsx
+msgid "Play all"
+msgstr "Play all"
+
+#: src/components/cameras/camera-grid.tsx
+msgid "Playback unavailable"
+msgstr "Playback unavailable"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Please <0>configure an SMTP server</0> to ensure alerts are delivered."
@@ -1755,6 +2059,22 @@ msgstr "Precise utilization at the recorded time"
 msgid "Preferred Language"
 msgstr "Preferred Language"
 
+#: src/components/cameras/camera-grid.tsx
+msgid "Press play to connect."
+msgstr "Press play to connect."
+
+#: src/components/cameras/camera-grid.tsx
+msgid "Press Retry, or check camera access with your administrator."
+msgstr "Press Retry, or check camera access with your administrator."
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Pressure"
+msgstr "Pressure"
+
+#: src/components/cameras/camera-grid.tsx
+msgid "Preview"
+msgstr "Preview"
+
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Process started"
 msgstr "Process started"
@@ -1764,6 +2084,31 @@ msgstr "Process started"
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "Protocol"
 msgstr "Protocol"
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Proxmox CPU Usage"
+msgstr "Proxmox CPU Usage"
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Proxmox Disk I/O"
+msgstr "Proxmox Disk I/O"
+
+#: src/components/command-palette.tsx
+#: src/components/navbar.tsx
+#: src/components/navbar.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
+#: src/components/routes/proxmox.tsx
+msgid "Proxmox Guests"
+msgstr "Proxmox Guests"
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Proxmox Memory Usage"
+msgstr "Proxmox Memory Usage"
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Proxmox Network I/O"
+msgstr "Proxmox Network I/O"
 
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "Public key"
@@ -1796,6 +2141,11 @@ msgid "Raw usage of storage pool {displayName}"
 msgstr "Raw usage of storage pool {displayName}"
 
 #. Disk read
+#: src/components/routes/system/charts/network-charts.tsx
+msgid "read"
+msgstr "read"
+
+#. Disk read
 #. Disk read
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/storage-pool-charts.tsx
@@ -1814,9 +2164,14 @@ msgstr "Read errors"
 msgid "Received"
 msgstr "Received"
 
+#: src/components/cameras/camera-grid.tsx
+msgid "Reconnecting"
+msgstr "Reconnecting"
+
 #: src/components/containers-table/containers-table.tsx
 #: src/components/logs-display.tsx
 #: src/components/logs-display.tsx
+#: src/components/routes/cameras.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1869,9 +2224,15 @@ msgid "Restarts"
 msgstr "Restarts"
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/system-actions-button.tsx
 msgid "Resume"
 msgstr "Resume"
+
+#. placeholder {0}: camera.name
+#: src/components/cameras/camera-grid.tsx
+msgid "Retry {0}"
+msgstr "Retry {0}"
 
 #: src/components/token-value.tsx
 #: src/components/token-value.tsx
@@ -1882,6 +2243,26 @@ msgstr "Reveal token"
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Revision"
 msgstr "Revision"
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoke"
+msgstr "Revoke"
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoke all API keys"
+msgstr "Revoke all API keys"
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoke all API keys?"
+msgstr "Revoke all API keys?"
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoke API keys"
+msgstr "Revoke API keys"
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoking invalidates all of your API keys and signs you out of other devices. Changing your password has the same effect."
+msgstr "Revoking invalidates all of your API keys and signs you out of other devices. Changing your password has the same effect."
 
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/disk-charts.tsx
@@ -1897,6 +2278,10 @@ msgstr "Rotate token"
 #: src/components/ui/data-table-pagination.tsx
 msgid "Rows per page"
 msgstr "Rows per page"
+
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Running"
+msgstr "Running"
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Runtime Metrics"
@@ -1922,6 +2307,11 @@ msgstr "Save address using enter key or comma. Leave blank to disable email noti
 #: src/components/routes/settings/notifications.tsx
 msgid "Save Settings"
 msgstr "Save Settings"
+
+#. placeholder {0}: camera.name
+#: src/components/cameras/camera-grid.tsx
+msgid "Save snapshot of {0}"
+msgstr "Save snapshot of {0}"
 
 #: src/components/add-system.tsx
 msgid "Save System"
@@ -1986,7 +2376,7 @@ msgid "Select a system"
 msgstr "Select a system"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
-#: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/ui/data-table-selection.tsx
 msgid "Select all"
 msgstr "Select all"
 
@@ -1995,6 +2385,7 @@ msgid "Select matches"
 msgstr "Select matches"
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/routes/settings/alerts-history-data-table.tsx
 msgid "Select row"
 msgstr "Select row"
 
@@ -2017,6 +2408,10 @@ msgstr "Send periodic outbound pings to an external monitoring service so you ca
 #: src/components/routes/settings/heartbeat.tsx
 msgid "Send test heartbeat"
 msgstr "Send test heartbeat"
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Send the key in the <0>Authorization</0> header of each request:"
+msgstr "Send the key in the <0>Authorization</0> header of each request:"
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Sent"
@@ -2056,6 +2451,10 @@ msgstr "Settings"
 msgid "Settings saved"
 msgstr "Settings saved"
 
+#: src/components/cameras/camera-widget.tsx
+msgid "Show"
+msgstr "Show"
+
 #: src/components/logs-display.tsx
 #: src/components/logs-display.tsx
 msgid "Show timestamps"
@@ -2092,6 +2491,8 @@ msgid "State"
 msgstr "State"
 
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systems-table/systems-table.tsx
@@ -2099,9 +2500,22 @@ msgstr "State"
 msgid "Status"
 msgstr "Status"
 
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Stopped"
+msgstr "Stopped"
+
 #: src/components/systemd-table/systemd-table-columns.tsx
 msgid "Sub State"
 msgstr "Sub State"
+
+#: src/components/cameras/camera-grid.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Suspended"
+msgstr "Suspended"
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Swap"
+msgstr "Swap"
 
 #: src/components/routes/system/charts/memory-charts.tsx
 msgid "Swap space used by the system"
@@ -2110,6 +2524,16 @@ msgstr "Swap space used by the system"
 #: src/components/routes/system/charts/memory-charts.tsx
 msgid "Swap Usage"
 msgstr "Swap Usage"
+
+#. placeholder {0}: camera.name
+#: src/components/cameras/camera-grid.tsx
+msgid "Switch {0} to full quality"
+msgstr "Switch {0} to full quality"
+
+#. placeholder {0}: camera.name
+#: src/components/cameras/camera-grid.tsx
+msgid "Switch {0} to preview quality"
+msgstr "Switch {0} to preview quality"
 
 #: src/components/mode-toggle.tsx
 #: src/components/mode-toggle.tsx
@@ -2121,6 +2545,7 @@ msgstr "Switch theme"
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
@@ -2163,6 +2588,11 @@ msgctxt "Tabs system layout option"
 msgid "Tabs"
 msgstr "Tabs"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Tags"
+msgstr "Tags"
+
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
@@ -2171,8 +2601,13 @@ msgstr "Target"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
-msgid "target[,protocol[,port[,interval[,server]]]]"
-msgstr "target[,protocol[,port[,interval[,server]]]]"
+msgid "target[,protocol[,port[,interval[,server[,ipv4|ipv6]]]]]"
+msgstr "target[,protocol[,port[,interval[,server[,ipv4|ipv6]]]]]"
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
+#: src/components/network-monitors-table/monitor-dialog.tsx
+#~ msgid "target[,protocol[,port[,interval[,server]]]]"
+#~ msgstr "target[,protocol[,port[,interval[,server]]]]"
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Tasks"
@@ -2209,9 +2644,18 @@ msgstr "Test heartbeat"
 msgid "Test notification sent"
 msgstr "Test notification sent"
 
+#: src/components/routes/cameras.tsx
+msgid "The camera list could not be loaded. Check your connection and try Refresh."
+msgstr "The camera list could not be loaded. Check your connection and try Refresh."
+
 #: src/components/routes/settings/heartbeat.tsx
 msgid "The overall status is <0>ok</0> when all systems are up, <1>warn</1> when alerts are triggered, and <2>error</2> when any system is down."
 msgstr "The overall status is <0>ok</0> when all systems are up, <1>warn</1> when alerts are triggered, and <2>error</2> when any system is down."
+
+#: src/components/cameras/camera-grid.tsx
+#: src/components/cameras/camera-grid.tsx
+msgid "The snapshot could not be saved."
+msgstr "The snapshot could not be saved."
 
 #: src/components/login/forgot-pass-form.tsx
 msgid "Then log into the backend and reset your user account password in the users table."
@@ -2293,7 +2737,7 @@ msgid "Total time spent on read/write (can exceed 100%)"
 msgstr "Total time spent on read/write (can exceed 100%)"
 
 #. placeholder {0}: data.length
-#. placeholder {0}: rows.length
+#. placeholder {0}: isOnline ? rows.length : cachedCounts[0] + phasedCount
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Total: {0}"
@@ -2375,12 +2819,17 @@ msgstr "Triggers when status switches between up and down"
 msgid "Triggers when usage of any disk exceeds a threshold"
 msgstr "Triggers when usage of any disk exceeds a threshold"
 
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "Type"
 msgstr "Type"
+
+#: src/components/proxmox-table/proxmox-table.tsx
+msgid "Unable to get Proxmox guests from {names}. Check the agent logs for details."
+msgstr "Unable to get Proxmox guests from {names}. Check the agent logs for details."
 
 #: src/lib/alerts.ts
 msgid "Unhealthy"
@@ -2402,6 +2851,7 @@ msgid "Universal token"
 msgstr "Universal token"
 
 #. Context: Battery state
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 #: src/lib/i18n.ts
@@ -2435,6 +2885,7 @@ msgstr "Update"
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
@@ -2454,6 +2905,8 @@ msgstr "Updates"
 msgid "Upload"
 msgstr "Upload"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/info-bar.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Uptime"
@@ -2472,6 +2925,10 @@ msgstr "Usage"
 #: src/components/routes/system/charts/storage-pool-charts.tsx
 msgid "Usage of storage pool {displayName}"
 msgstr "Usage of storage pool {displayName}"
+
+#: src/components/cameras/camera-grid.tsx
+msgid "Use a browser with H.264 live-video support, such as a recent Chrome, Edge, Firefox, or Safari."
+msgstr "Use a browser with H.264 live-video support, such as a recent Chrome, Edge, Firefox, or Safari."
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Use for self-signed certificates."
@@ -2499,11 +2956,24 @@ msgstr "Utilization"
 msgid "Value"
 msgstr "Value"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "vCPUs"
+msgstr "vCPUs"
+
+#: src/components/cameras/camera-grid.tsx
+msgid "Video only. Hidden views disconnect automatically."
+msgstr "Video only. Hidden views disconnect automatically."
+
 #: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/routes/system/info-bar.tsx
 #: src/components/systems-table/systems-table.tsx
 msgid "View"
 msgstr "View"
+
+#. placeholder {0}: camera.name
+#: src/components/cameras/camera-grid.tsx
+msgid "View {0} fullscreen"
+msgstr "View {0} fullscreen"
 
 #: src/components/active-alerts.tsx
 msgid "View alerts"
@@ -2572,6 +3042,11 @@ msgid "Windows command"
 msgstr "Windows command"
 
 #. Disk write
+#: src/components/routes/system/charts/network-charts.tsx
+msgid "write"
+msgstr "write"
+
+#. Disk write
 #. Disk write
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/storage-pool-charts.tsx
@@ -2600,181 +3075,10 @@ msgstr "YAML Configuration"
 msgid "Yes"
 msgstr "Yes"
 
-#: src/components/routes/settings/layout.tsx
-msgid "Your user settings have been updated."
-msgstr "Your user settings have been updated."
-
-#: src/components/routes/cameras.tsx
-msgid "Ask your administrator to enable camera viewing or share a camera with your account."
-msgstr "Ask your administrator to enable camera viewing or share a camera with your account."
-
-#: src/components/cameras/camera-grid.tsx
-msgid "Browser unsupported"
-msgstr "Browser unsupported"
-
-#: src/components/routes/cameras.tsx
-msgid "Camera setup guide"
-msgstr "Camera setup guide"
-
-#: src/components/cameras/camera-grid.tsx
-msgid "Camera source unavailable"
-msgstr "Camera source unavailable"
-
-#: src/components/routes/cameras.tsx
-msgid "Camera viewing is not enabled yet."
-msgstr "Camera viewing is not enabled yet."
-
-#: src/components/cameras/camera-widget.tsx
-#: src/components/command-palette.tsx
-#: src/components/navbar.tsx
-#: src/components/navbar.tsx
-#: src/components/routes/cameras.tsx
-#: src/components/routes/cameras.tsx
-msgid "Cameras"
-msgstr "Cameras"
-
-#: src/components/cameras/camera-grid.tsx
-msgid "Check the camera connection, its H.264 video setting, and the local streaming service. Press Retry after correcting the source."
-msgstr "Check the camera connection, its H.264 video setting, and the local streaming service. Press Retry after correcting the source."
-
-#: src/components/routes/cameras.tsx
-msgid "Connect a local streaming service and choose which cameras each account can view. Your existing DVR keeps recording as usual."
-msgstr "Connect a local streaming service and choose which cameras each account can view. Your existing DVR keeps recording as usual."
-
-#: src/components/cameras/camera-grid.tsx
-msgid "Connecting"
-msgstr "Connecting"
-
-#: src/components/cameras/camera-grid.tsx
-msgid "Full quality"
-msgstr "Full quality"
-
-#: src/components/cameras/camera-grid.tsx
-msgid "Fullscreen is not available in this browser."
-msgstr "Fullscreen is not available in this browser."
-
-#: src/components/cameras/camera-widget.tsx
-msgid "Hide"
-msgstr "Hide"
-
-#: src/components/cameras/camera-grid.tsx
-msgid "Live"
-msgstr "Live"
-
-#. placeholder {0}: camera.name
-#: src/components/cameras/camera-grid.tsx
-msgid "Live view: {0}"
-msgstr "Live view: {0}"
-
-#: src/components/cameras/camera-widget.tsx
-msgid "Live views when you need them."
-msgstr "Live views when you need them."
-
-#: src/components/cameras/camera-widget.tsx
-msgid "Loading camera controls…"
-msgstr "Loading camera controls…"
-
-#: src/components/routes/cameras.tsx
-msgid "Loading cameras…"
-msgstr "Loading cameras…"
-
-#: src/components/routes/cameras.tsx
-msgid "No cameras are available for this account."
-msgstr "No cameras are available for this account."
-
-#: src/components/cameras/camera-widget.tsx
-msgid "Open cameras"
-msgstr "Open cameras"
-
-#. placeholder {0}: camera.name
-#: src/components/cameras/camera-grid.tsx
-msgid "Pause {0}"
-msgstr "Pause {0}"
-
-#: src/components/cameras/camera-grid.tsx
-msgid "Pause all"
-msgstr "Pause all"
-
-#. placeholder {0}: camera.name
-#: src/components/cameras/camera-grid.tsx
-msgid "Play {0}"
-msgstr "Play {0}"
-
-#: src/components/cameras/camera-grid.tsx
-msgid "Play all"
-msgstr "Play all"
-
-#: src/components/cameras/camera-grid.tsx
-msgid "Playback unavailable"
-msgstr "Playback unavailable"
-
-#: src/components/cameras/camera-grid.tsx
-msgid "Press play to connect."
-msgstr "Press play to connect."
-
-#: src/components/cameras/camera-grid.tsx
-msgid "Press Retry, or check camera access with your administrator."
-msgstr "Press Retry, or check camera access with your administrator."
-
-#: src/components/cameras/camera-grid.tsx
-msgid "Preview"
-msgstr "Preview"
-
-#: src/components/cameras/camera-grid.tsx
-msgid "Reconnecting"
-msgstr "Reconnecting"
-
-#. placeholder {0}: camera.name
-#: src/components/cameras/camera-grid.tsx
-msgid "Retry {0}"
-msgstr "Retry {0}"
-
-#. placeholder {0}: camera.name
-#: src/components/cameras/camera-grid.tsx
-msgid "Save snapshot of {0}"
-msgstr "Save snapshot of {0}"
-
-#: src/components/cameras/camera-widget.tsx
-msgid "Show"
-msgstr "Show"
-
-#: src/components/cameras/camera-grid.tsx
-#: src/components/proxmox-table/proxmox-table-columns.tsx
-msgid "Suspended"
-msgstr "Suspended"
-
-#. placeholder {0}: camera.name
-#: src/components/cameras/camera-grid.tsx
-msgid "Switch {0} to full quality"
-msgstr "Switch {0} to full quality"
-
-#. placeholder {0}: camera.name
-#: src/components/cameras/camera-grid.tsx
-msgid "Switch {0} to preview quality"
-msgstr "Switch {0} to preview quality"
-
-#: src/components/routes/cameras.tsx
-msgid "The camera list could not be loaded. Check your connection and try Refresh."
-msgstr "The camera list could not be loaded. Check your connection and try Refresh."
-
-#: src/components/cameras/camera-grid.tsx
-#: src/components/cameras/camera-grid.tsx
-msgid "The snapshot could not be saved."
-msgstr "The snapshot could not be saved."
-
-#: src/components/cameras/camera-grid.tsx
-msgid "Use a browser with H.264 live-video support, such as a recent Chrome, Edge, Firefox, or Safari."
-msgstr "Use a browser with H.264 live-video support, such as a recent Chrome, Edge, Firefox, or Safari."
-
-#: src/components/cameras/camera-grid.tsx
-msgid "Video only. Hidden views disconnect automatically."
-msgstr "Video only. Hidden views disconnect automatically."
-
-#. placeholder {0}: camera.name
-#: src/components/cameras/camera-grid.tsx
-msgid "View {0} fullscreen"
-msgstr "View {0} fullscreen"
-
 #: src/components/routes/cameras.tsx
 msgid "Your local cameras, inside your dashboard. Press play to start a live view."
 msgstr "Your local cameras, inside your dashboard. Press play to start a live view."
+
+#: src/components/routes/settings/layout.tsx
+msgid "Your user settings have been updated."
+msgstr "Your user settings have been updated."
