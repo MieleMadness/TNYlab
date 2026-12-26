@@ -29,12 +29,12 @@ HOST_GLIBC := $(shell \
 	fi)
 
 # Enable glibc build tag for NVML on supported Linux builds.
-AGENT_GO_TAGS :=
+AGENT_GO_TAGS := -tags no_self_update
 ifeq ($(NVML),true)
-AGENT_GO_TAGS := -tags glibc
+AGENT_GO_TAGS := -tags glibc,no_self_update
 else ifeq ($(NVML),auto)
 ifeq ($(HOST_GLIBC),true)
-AGENT_GO_TAGS := -tags glibc
+AGENT_GO_TAGS := -tags glibc,no_self_update
 endif
 endif
 
@@ -90,11 +90,11 @@ build-agent: tidy build-dotnet-conditional fetch-smartctl-conditional
 	GOOS=$(OS) GOARCH=$(ARCH) go build $(AGENT_GO_TAGS) -o ./build/beszel-agent_$(OS)_$(ARCH)$(EXE_EXT) -ldflags "-w -s" ./internal/cmd/agent
 
 build-hub: tidy $(if $(filter false,$(SKIP_WEB)),build-web-ui)
-	GOOS=$(OS) GOARCH=$(ARCH) go build -o ./build/beszel_$(OS)_$(ARCH)$(EXE_EXT) -ldflags "-w -s" ./internal/cmd/hub
+	GOOS=$(OS) GOARCH=$(ARCH) go build -tags no_self_update -o ./build/beszel_$(OS)_$(ARCH)$(EXE_EXT) -ldflags "-w -s" ./internal/cmd/hub
 
 build-hub-dev: tidy
 	mkdir -p ./internal/site/dist && touch ./internal/site/dist/index.html
-	GOOS=$(OS) GOARCH=$(ARCH) go build -tags development -o ./build/beszel-dev_$(OS)_$(ARCH)$(EXE_EXT) -ldflags "-w -s" ./internal/cmd/hub
+	GOOS=$(OS) GOARCH=$(ARCH) go build -tags development,no_self_update -o ./build/beszel-dev_$(OS)_$(ARCH)$(EXE_EXT) -ldflags "-w -s" ./internal/cmd/hub
 
 build: build-agent build-hub
 
@@ -116,9 +116,9 @@ dev-hub: export ENV=dev
 dev-hub:
 	mkdir -p ./internal/site/dist && touch ./internal/site/dist/index.html
 	@if command -v entr >/dev/null 2>&1; then \
-		find ./internal -type f -name '*.go' | entr -r -s "cd ./internal/cmd/hub && go run -tags development . serve --http 0.0.0.0:8090"; \
+		find ./internal -type f -name '*.go' | entr -r -s "cd ./internal/cmd/hub && go run -tags development,no_self_update . serve --http 0.0.0.0:8090"; \
 	else \
-		cd ./internal/cmd/hub && go run -tags development . serve --http 0.0.0.0:8090; \
+		cd ./internal/cmd/hub && go run -tags development,no_self_update . serve --http 0.0.0.0:8090; \
 	fi
 
 dev-agent:

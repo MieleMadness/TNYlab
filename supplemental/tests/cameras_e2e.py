@@ -161,6 +161,11 @@ class Fixture:
         })
         self.start("hub", [hub, "serve", "--http", "127.0.0.1:18091", "--dir", str(self.directory / "hub-data")], environment)
         self.ready(HUB + "/api/health")
+        with urllib.request.urlopen(HUB + "/static/notices.txt", timeout=5) as response:
+            assert response.headers.get("Cache-Control") == "no-cache", "Notices must revalidate after upgrades."
+            notices = response.read().decode("utf-8")
+            assert "===== vite@" in notices, "Bundled Vite runtime helpers need their license notice."
+            assert "THIRD-PARTY-NOTICES.md" in notices, "Static asset notice index is missing."
         try:
             request(HUB + "/api/beszel/cameras")
         except urllib.error.HTTPError as error:

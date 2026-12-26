@@ -5,11 +5,9 @@ node_modules/
 # Go build artifacts and binaries
 build
 dist
+!internal/site/dist/**
 *.exe
 beszel-agent
-beszel_data*
-pb_data
-data
 temp
 
 # Development and IDE files
@@ -24,6 +22,8 @@ __debug_*
 
 # Documentation and supplemental files
 *.md
+!THIRD-PARTY-NOTICES.md
+!licenses/**
 supplemental
 freebsd-port
 
@@ -37,7 +37,6 @@ dockerfile_*
 # Temporary files
 *.tmp
 *.bak
-*.log
 
 # OS specific files
 .DS_Store
@@ -46,3 +45,51 @@ Thumbs.db
 # .NET build artifacts
 agent/lhm/obj
 agent/lhm/bin
+
+# Private environment and camera settings. Only commit sanitized templates.
+**/.env
+**/*.env
+**/.env.*
+!**/.env.example
+!**/.env.sample
+!**/.env.template
+**/go2rtc.yaml
+**/go2rtc.yml
+**/go2rtc.*.yaml
+**/go2rtc.*.yml
+!**/go2rtc.example.yaml
+!**/go2rtc.example.yml
+**/cameras.json
+**/cameras.*.json
+!**/cameras.example.json
+**/camera-settings.json
+**/CameraPreview
+
+# Keep runtime files out of COPY, including nested working directories.
+**/data
+**/pb_data*
+**/beszel_data*
+**/beszel_agent_data*
+**/beszel_hub_data*
+**/beszel_socket
+**/tnylab_data*
+**/tnylab-data*
+**/tnylab_agent_data*
+**/tnylab-agent-data*
+**/tnylab_hub_data*
+**/tnylab-hub-data*
+**/tnylab-trial
+**/opencommand_data*
+**/opencommand-data*
+**/hub_data
+**/hub-data
+**/agent_data
+**/agent-data
+**/trial-hub-data
+**/*.db
+**/*.db-wal
+**/*.db-shm
+**/id_ed25519
+**/*.log
+**/*.log.*
+**/logs

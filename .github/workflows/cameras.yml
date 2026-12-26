@@ -4,6 +4,15 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
+      - "agent/update.go"
+      - "agent/update_test.go"
+      - "internal/cmd/agent/**"
+      - "internal/cmd/hub/**"
+      - "internal/ghupdate/**"
+      - "supplemental/scripts/package-camera-preview.py"
+      - "licenses/**"
+      - "LICENSE"
+      - "THIRD-PARTY-NOTICES.md"
       - "internal/hub/**"
       - "internal/site/**"
       - "supplemental/docker/cameras/**"
@@ -23,7 +32,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  secrets-check:
+    uses: ./.github/workflows/secret-scan.yml
   verify:
+    needs: secrets-check
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -46,12 +58,22 @@ jobs:
       - name: Install frontend dependencies
         working-directory: internal/site
         run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify English source catalog
+        working-directory: internal/site
+        run: |
+          ./node_modules/.bin/lingui extract --overwrite --locale en
+          git diff --exit-code -- src/locales/en/en.po
       - name: Build frontend
         working-directory: internal/site
         run: npm run build
       - name: Frontend tests
         working-directory: internal/site
         run: bun test tests
+      - name: Verify default and tagged updater guards
+        run: |
+          go test ./internal/ghupdate
+          go test -tags no_self_update ./internal/ghupdate
+          go test ./agent -run '^TestUpdateDisabledDoesNotTouchDataDir$'
       - name: Camera relay tests with race detector
         run: go test -race ./internal/hub/cameras
       - name: Hub integration tests
@@ -64,8 +86,8 @@ jobs:
       - name: Build Linux and Windows hubs
         run: |
           mkdir -p build/cameras
-          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags='-s -w' -o build/cameras/tnylab-linux-amd64 ./internal/cmd/hub
-          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags='-s -w' -o build/cameras/tnylab-windows-amd64.exe ./internal/cmd/hub
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -tags no_self_update -trimpath -buildvcs=true -ldflags='-s -w' -o build/cameras/tnylab-linux-amd64 ./internal/cmd/hub
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -tags no_self_update -trimpath -buildvcs=true -ldflags='-s -w' -o build/cameras/tnylab-windows-amd64.exe ./internal/cmd/hub
       - name: Install synthetic video test dependencies
         run: |
           python -m pip install --disable-pip-version-check playwright==1.62.0 websocket-client==1.9.0
@@ -98,21 +120,17 @@ jobs:
           path: ${{ runner.temp }}/camera-e2e-artifacts/
           if-no-files-found: ignore
           retention-days: 14
-      - name: Package preview with matching guide paths
-        run: |
-          mkdir -p build/cameras/docs build/cameras/supplemental/docker/cameras
-          cp docs/cameras-preview.md build/cameras/README.md
-          cp docs/cameras.md docs/cameras-preview.md build/cameras/docs/
-          for template in README.md compose.yaml go2rtc.example.yaml cameras.example.json .env.example; do
-            cp "supplemental/docker/cameras/$template" "build/cameras/supplemental/docker/cameras/$template"
-          done
-          cp LICENSE build/cameras/LICENSE
-          cd build/cameras
-          sha256sum tnylab-* > SHA256SUMS.txt
+      - name: Verify source, dependencies, notices and complete preview contents
+        run: python supplemental/scripts/package-camera-preview.py
       - uses: actions/upload-artifact@v7
         with:
-          name: tnylab-cameras-preview
-          path: build/cameras/
-          include-hidden-files: true
+          path: build/tnylab-cameras-preview.zip
+          archive: false
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v7
+        with:
+          path: build/tnylab-cameras-preview.zip.sha256
+          archive: false
           if-no-files-found: error
           retention-days: 14

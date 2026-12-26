@@ -1,3 +1,4 @@
+# Upstream Beszel images only. For the TNYlab hub, build from source as described in readme.md.
 # Specialized images available for Nvidia / Intel GPUs
 #
 # Docs: https://beszel.dev/guide/agent-installation

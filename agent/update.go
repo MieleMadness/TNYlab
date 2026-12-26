@@ -77,6 +77,10 @@ func detectRestarter() restarter {
 // Update checks GitHub for a newer release of beszel-agent, applies it,
 // fixes SELinux context if needed, and restarts the service.
 func Update(useMirror bool) error {
+	if ghupdate.SelfUpdateDisabled {
+		log.Fatal(ghupdate.ErrSelfUpdateDisabled)
+	}
+
 	exePath, _ := os.Executable()
 
 	dataDir, err := GetDataDir()

@@ -16,45 +16,36 @@ This initial module is for **H.264 video**. It does not add recordings, event de
 
 ## Before connecting actual cameras
 
-The Samsung model and RTSP paths discussed earlier have **not been verified against the installed DVR**. Do not assume that a similarly named manual or `/ch01/0` example applies to it.
+Four live streams have worked in one private installation. The supplied templates use placeholders. Confirm your own recorder’s channel paths and H.264 profiles before connecting it. This module does not play or export DVR archives.
 
 1. Check the exact recorder model and its local streaming settings. Enable local RTSP only if supported, with authentication.
 2. Use its manufacturer documentation or an observed configuration to obtain the local channel URLs. Prefer a separate camera-viewing account where the recorder supports one.
-3. Test **one** URL in VLC on the home network. Verify that the stream is H.264, using VLC's codec information. Record the working channel/profile mapping privately.
-4. Keep the existing router, subnet, Wi-Fi setup, and DVR recording settings. A working local Ethernet connection is sufficient; the new switch is not a prerequisite.
-5. Give the recorder a stable DHCP reservation through the existing router configuration when arranging final deployment. This guide does not change router settings.
+3. Test **one** URL in VLC on the local network. Verify that the stream is H.264, using VLC's codec information. Record the working channel/profile mapping privately.
+4. Confirm the companion host can reach the recorder over the local network. A DHCP reservation can keep its address stable.
 
 Use a lower-bitrate H.264 substream for the grid if one exists. A second main stream is optional. Do not change the DVR's recording profile merely to test dashboard playback.
 
 ## 1. Build the updated TNYlab hub on Windows
 
-If you downloaded the prebuilt preview, follow its included `README.md` or the [preview instructions](cameras-preview.md) and skip this build step. The archive preserves the template and guide paths used below; launch `tnylab-windows-amd64.exe` from the archive in place of `build\tnylab.exe`.
+If you have a temporary CI preview artifact, follow its [preview instructions](cameras-preview.md) and skip this build. For the remaining steps, use `tnylab-windows-amd64.exe` from the extracted archive in place of `build\tnylab.exe`.
 
-Use the TNYlab revision containing this feature. The repository's `go.mod` currently requires Go 1.27.3 or newer. Bun is used for the frontend. Run from the repository root, not `C:\Windows\System32`.
+For a source build, use a clean TNYlab checkout with Go 1.27.3, Node.js 24 and npm. In PowerShell, run the following from the repository root. The hub embeds the frontend. The build uses `no_self_update` explicitly, and TNYlab also disables self-updates by default.
 
 ```powershell
-Push-Location .\internal\site
-try {
-    bun install --frozen-lockfile
-    if ($LASTEXITCODE -ne 0) { throw "Frontend dependencies failed." }
-    bun run build
-    if ($LASTEXITCODE -ne 0) { throw "Frontend build failed." }
-}
-finally {
-    Pop-Location
-}
+npm ci --ignore-scripts --no-audit --no-fund --prefix internal/site
+if ($LASTEXITCODE -ne 0) { throw "Frontend dependencies failed." }
+npm run build --prefix internal/site
+if ($LASTEXITCODE -ne 0) { throw "Frontend build failed." }
 New-Item -ItemType Directory -Force .\build | Out-Null
-go build -o .\build\tnylab.exe ./internal/cmd/hub
+go build -tags no_self_update -trimpath -o .\build\tnylab.exe ./internal/cmd/hub
 if ($LASTEXITCODE -ne 0) { throw "TNYlab hub build failed." }
 ```
 
-This creates a separate build output. It does not replace a running installed executable. The installed Windows hub may contain local TNYlab changes absent from the public repository. Before actual deployment, identify its current source revision and local changes, integrate this feature into that checkout/build, and verify existing behavior. Do not blindly replace a customized installation with the preview binary.
-
-Before deploying the reconciled build, stop the existing service/process using the current deployment procedure and back up its data directory. Preserve the existing data directory, listening address, agent configuration, and reverse proxy settings. Do not run two hubs against the same database directory.
+This builds a separate hub executable. Use the isolated trial in step 4 before changing an existing installation. For an upgrade, first reconcile any local customizations, stop the existing service and back up its data directory. Preserve its listening address, agent configuration and reverse proxy settings. Do not run two hubs against the same database directory.
 
 ## 2. Prepare private configuration
 
-The examples are in [supplemental/docker/cameras](../supplemental/docker/cameras/README.md). Use a directory outside the repository for the completed files. The location below is an example for the account performing setup; it is not a claim about an existing installation.
+The [camera templates](../supplemental/docker/cameras/README.md) contain placeholders. Store completed files outside the repository in a private directory for the account running the hub.
 
 Run this from the TNYlab repository root:
 
@@ -123,7 +114,7 @@ The supplied Compose file is for a **native hub** and a Docker companion on the 
 4. Mount `cameras.json` read-only into the hub and set `TNYLAB_CAMERAS_CONFIG` to its **container path**.
 5. Pass the same `TNYLAB_GO2RTC_USERNAME` and `TNYLAB_GO2RTC_PASSWORD` values to the hub container.
 
-Do not use an unmodified upstream Beszel image: it does not include this TNYlab camera module. Build and deploy the TNYlab revision containing it using the existing image/deployment procedure.
+Build your hub image from the TNYlab source with `no_self_update`. Upstream Beszel images do not include this camera module.
 
 ## 4. Enable the module in the native hub
 
@@ -188,7 +179,7 @@ An empty `viewers` array means **administrators only**. A public dashboard or an
 
 For a separate main-quality feed, add a second go2rtc alias such as `camera_1_main`, then set `"main_stream": "camera_1_main"` on the camera record. Use the same camera ID and permissions. A full-quality profile increases bandwidth and decoding work; it does not create a new recording.
 
-## 5. Verify with the real DVR
+## 5. Verify your camera setup
 
 1. Sign into the updated hub and open **Cameras**.
 2. Start one camera. Confirm that its name matches the physical view and that a moving subject appears live.
@@ -259,5 +250,3 @@ The optional camera module introduces no camera database migration. For a whole-
 - [go2rtc HTTP API security settings](https://go2rtc.org/internal/api/): Basic authentication and local-auth behavior.
 - [v1.11.0 MSE consumer lifecycle](https://github.com/AlexxIT/go2rtc/blob/v1.11.0/internal/mp4/ws.go): consumer cleanup when the WebSocket closes.
 - [v1.11.0 API implementation](https://github.com/AlexxIT/go2rtc/blob/v1.11.0/internal/api/api.go): allowed-path support.
-
-Deployment with Philip's actual DVR is a separate verification step. Source-code tests and a synthetic stream test cannot confirm its model, stream paths, credentials, physical camera views, or the network route to it.

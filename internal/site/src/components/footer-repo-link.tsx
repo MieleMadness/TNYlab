@@ -1,6 +1,7 @@
 import { useStore } from "@nanostores/react"
 import { GithubIcon } from "lucide-react"
 import { $newVersion } from "@/lib/stores"
+import { prependBasePath } from "./router"
 import { Separator } from "./ui/separator"
 import { Trans } from "@lingui/react/macro"
 
@@ -9,7 +10,7 @@ export function FooterRepoLink() {
 	return (
 		<div className="flex gap-1.5 justify-end items-center pe-3 sm:pe-6 mt-3.5 mb-4 text-xs opacity-80">
 			<a
-				href="https://github.com/henrygd/beszel"
+				href="https://github.com/MieleMadness/TNYlab"
 				target="_blank"
 				className="flex items-center gap-0.5 text-muted-foreground hover:text-foreground duration-75"
 				rel="noopener"
@@ -18,12 +19,21 @@ export function FooterRepoLink() {
 			</a>
 			<Separator orientation="vertical" className="h-2.5 bg-muted-foreground opacity-70" />
 			<a
-				href="https://github.com/henrygd/beszel/releases"
+				href="https://github.com/MieleMadness/TNYlab#readme"
 				target="_blank"
 				className="text-muted-foreground hover:text-foreground duration-75"
 				rel="noopener"
 			>
-				Beszel {globalThis.BESZEL.HUB_VERSION}
+				TNYlab · Beszel {globalThis.BESZEL.HUB_VERSION}
+			</a>
+			<Separator orientation="vertical" className="h-2.5 bg-muted-foreground opacity-70" />
+			<a
+				className="text-muted-foreground hover:text-foreground"
+				href={prependBasePath("/static/notices.txt")}
+				target="_blank"
+				rel="noopener"
+			>
+				Licenses
 			</a>
 			{newVersion?.v && (
 				<>

@@ -1,3 +1,4 @@
+import { notices } from "./notices"
 import { defineConfig } from "vite"
 import path from "path"
 import tailwindcss from "@tailwindcss/vite"
@@ -12,9 +13,10 @@ export default defineConfig({
 		}),
 		lingui(),
 		tailwindcss(),
+		notices(),
 	],
 	esbuild: {
-		legalComments: "external",
+		legalComments: "inline",
 	},
 	resolve: {
 		alias: {
